@@ -2,9 +2,7 @@
 
 [Ελληνικά](README.md) | **English**
 
-The missing standard library for Greek applications.
-
-grDK is a TypeScript library for developers building software for the Greek market. It brings together common utilities for e-commerce, accounting, payments and public-sector integrations.
+A TypeScript library for applications in the Greek market.
 
 The core utilities are designed for Node.js and browsers without imported runtime libraries. The myDATA integration is server-side only.
 
@@ -26,7 +24,7 @@ git clone --branch main https://github.com/senecovian/greek-dev-kit.git
 cd greek-dev-kit
 ```
 
-Extract the ZIP archive if you downloaded it instead. For local builds and installation into another application, follow the [local development instructions](CONTRIBUTING.en.md). Node.js 22.12 or later is required. The build procedure has not yet been verified.
+Extract the ZIP archive if you downloaded it instead. For local builds and installation into another application, follow the [local development instructions](CONTRIBUTING.en.md). Node.js 22.12 or later is required.
 
 ## Usage
 
@@ -44,9 +42,9 @@ Individual entry points: `greek-dev-kit/validators`, `/text`, `/finance`, `/cale
 
 See the [API reference](docs/api.md), [sources and limitations](docs/sources.md), and [contribution and release guide](CONTRIBUTING.en.md).
 
-## Development status
+## Limitations
 
-Version 0.1.0 is under development and has not been published. Build, type, lint and functional checks, along with full myDATA specification verification, are outstanding. Production use is not yet recommended.
+Version 0.1.0 is under development. Functional correctness and myDATA specification compliance have not been fully verified. Production use is not yet recommended.
 
 Structural validation does not establish that an identifier has been issued. No postal-code database is bundled.
 
