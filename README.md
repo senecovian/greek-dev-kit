@@ -17,13 +17,29 @@
 - Αναζήτηση διευθύνσεων και ταχυδρομικών κωδίκων με δεδομένα που παρέχει ο χρήστης.
 - Διασύνδεση με το myDATA της ΑΑΔΕ μέσω XML.
 
-## Εγκατάσταση
+## Τοπική εγκατάσταση από το GitHub
 
-Μετά την πρώτη δημοσίευση στο npm:
+Το grDK δεν έχει δημοσιευτεί στο npm. Προς το παρόν διατίθεται ως πηγαίος κώδικας στο GitHub. Θα χρειαστείτε Git, Node.js 22.12 ή νεότερη έκδοση, npm και πρόσβαση στο αποθετήριο.
+
+Κατεβάστε τον κλάδο ανάπτυξης και κάντε build τοπικά:
 
 ```sh
-npm install greek-dev-kit
+git clone --branch grdk-foundation https://github.com/senecovian/greek-dev-kit.git
+cd greek-dev-kit
+npm install
+npm run typecheck
+npm run lint
+npm run build
+npm pack
 ```
+
+Εφόσον ολοκληρωθούν όλες οι εντολές χωρίς σφάλματα, το npm pack δημιουργεί το αρχείο `greek-dev-kit-0.1.0.tgz` στον φάκελο του αποθετηρίου. Για να χρησιμοποιήσετε τη βιβλιοθήκη σε άλλη εφαρμογή, ανοίξτε τον φάκελο της εφαρμογής και εγκαταστήστε το τοπικό πακέτο:
+
+```sh
+npm install /path/to/greek-dev-kit/greek-dev-kit-0.1.0.tgz
+```
+
+Αντικαταστήστε την ενδεικτική διαδρομή με την πραγματική διαδρομή του αρχείου. Έτσι εγκαθιστάτε το δικό σας build, όχι κάποια έκδοση από το npm registry. Η βιβλιοθήκη βρίσκεται ακόμη υπό ανάπτυξη και η διαδικασία του build δεν έχει επαληθευτεί.
 
 ```ts
 import { calculateVAT, normalizeGreek, getOrthodoxEaster } from 'greek-dev-kit';
