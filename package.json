@@ -1,0 +1,46 @@
+{
+  "name": "greek-dev-kit",
+  "version": "0.1.0",
+  "description": "The missing standard library for Greek applications.",
+  "license": "LGPL-2.1-only",
+  "type": "module",
+  "private": true,
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.0",
+    "tsdown": "^0.15.0",
+    "vitepress": "^1.6.4"
+  },
+  "keywords": [
+    "greek",
+    "greece",
+    "afm",
+    "amka",
+    "iban",
+    "vat",
+    "greeklish",
+    "mydata"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/senecovian/greek-dev-kit.git"
+  }
+}
