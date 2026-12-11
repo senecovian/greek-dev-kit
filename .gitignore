@@ -7,3 +7,7 @@ coverage/
 docs/.vitepress/cache/
 docs/.vitepress/dist/
 *.tsbuildinfo
+node-v*-win-*/
+local-check.log
+local-audit.json
+*.tgz
