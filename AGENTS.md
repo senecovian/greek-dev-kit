@@ -86,7 +86,7 @@ Update both documentation versions whenever public behavior changes. Do not add 
 
 ## License
 
-The project uses GNU LGPL version 2.1 only with the custom linking and bundling exception in LICENSE-EXCEPTION. Preserve the full original LICENSE and both legal notices. The package.json license field points to LICENSE-EXCEPTION. The exception permits independent proprietary application code and modern JavaScript bundling subject to its terms; it does not remove obligations for the distributed library or its modifications.
+The project uses GNU LGPL version 2.1 only with the custom linking and bundling exception in README.en.md. Preserve the original LICENSE and the complete exception text in README.en.md. The package.json license field points to README.en.md. Do not recreate a standalone exception file. The exception permits independent proprietary application code and modern JavaScript bundling subject to its terms; it does not remove obligations for the distributed library or its modifications.
 
 Include the license, exception and corresponding library source and build scripts in release packages as required. Verify third-party licensing independently. Do not represent the custom exception as an approved SPDX exception or legally reviewed text unless that review has actually occurred. Legal review remains a release requirement.
 
