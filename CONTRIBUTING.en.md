@@ -8,6 +8,8 @@ By submitting a contribution, you agree to license your contribution under [LGPL
 
 ## Local development
 
+Download the source from [GitHub](https://github.com/senecovian/greek-dev-kit) as a ZIP or clone it with Git, then open the project directory. Node.js 22.12 or later is required.
+
 Run npm install with a supported Node.js version. Generate and commit the genuine npm package-lock.json after dependency review.
 
 ```sh
@@ -19,18 +21,24 @@ npm run docs:build
 
 Automated testing must begin only after every functional module, package configuration and documentation are complete. Then configure Vitest, write tests with synthetic data and mocked AADE requests, and target at least 95% core coverage.
 
-## Release checklist
+## Use in another application
 
-Resolve the documented release blockers, verify npm name availability using npm view greek-dev-kit, review dependency licenses and vulnerabilities, and obtain owner approval. Remove private:true from package.json only as part of approved release preparation.
+After a successful build, create a local package archive:
 
 ```sh
-npm run lint
-npm run typecheck
-npm run test
-npm run build
-npm pack --dry-run
-npm login
-npm publish --access public
+npm pack
 ```
 
-The testing commands above must be configured during the final testing phase. All releases are manual. Never create GitHub Actions, workflow files or automated CI/CD configuration.
+For version 0.1.0, this creates `greek-dev-kit-0.1.0.tgz`. From your application's directory, install it with:
+
+```sh
+npm install /path/to/greek-dev-kit/greek-dev-kit-0.1.0.tgz
+```
+
+Replace the example path with the actual archive path. This procedure has not yet been verified locally.
+
+## GitHub releases
+
+GitHub is the exclusive distribution channel for grDK. Before a release, resolve outstanding issues, review dependency licenses and vulnerabilities and run the available checks locally. During the final testing phase, also run the automated tests. Inspect package contents using `npm pack --dry-run`.
+
+Keep `private: true` in package.json. Create a GitHub release manually only with owner approval, including the corresponding source code, license files and build instructions. Never use GitHub Actions or other automated CI/CD services.
