@@ -1,4 +1,4 @@
-# greek-dev-kit
+# Greek Dev Kit
 
 [Ελληνικά](README.md) | **English**
 
