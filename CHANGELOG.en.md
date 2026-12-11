@@ -14,5 +14,3 @@
 - Initial documentation and package export configuration.
 - Bilingual documentation and grDK branding, with Greek as the repository default.
 - LGPL 2.1 linking and bundling exception.
-
-Not released; compilation, linting, integration verification and automated testing remain outstanding.
