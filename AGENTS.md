@@ -2,7 +2,7 @@
 
 ## Project
 
-grDK (Greek Developer Kit) is a TypeScript library for software built for the Greek market. The npm package is `greek-dev-kit`. Prefer correct, small, maintainable implementations over feature counts.
+grDK (Greek Developer Kit) is a TypeScript library for software built for the Greek market. The package name is `greek-dev-kit`. It is not published to the npm registry. Prefer correct, small, maintainable implementations over feature counts.
 
 These instructions apply throughout the repository. Read the relevant source files, package configuration, contribution guide and documentation before making changes. Do not treat existing documentation or previous agent summaries as proof that an implementation works.
 
@@ -77,6 +77,8 @@ Write idiomatic modern Greek for Greek software developers. Translate meaning, n
 Do not translate public identifiers, protocol fields, command names or code examples. Avoid calques such as "σύγχρονη διεπαφή" for a synchronous interface and "διαφεύγει χαρακτήρες" for XML escaping. Prefer concise, grammatically natural explanations. Read Greek prose as standalone Greek rather than checking only literal equivalence.
 
 Write clear English without filler, promotional exaggeration, generic AI phrasing, decorative emoji, repetitive summaries or unnecessary headings. Explain actual behavior, arguments, return values, errors, rounding, limitations and supported versions. Examples must match real public exports and must not use real credentials or identifiers.
+
+Until a registry release actually exists and is verified, document only the current source checkout, local build and local archive installation workflow. Do not instruct users to install the package by its registry name or imply that it is already published. Retain npm as the local dependency and build tool.
 
 Update both documentation versions whenever public behavior changes. Do not add redundant documents, banners or badges to make the repository look busier.
 
