@@ -14,7 +14,7 @@ These instructions apply throughout the repository. Read the relevant source fil
 - Never submit real invoices or contact AADE production endpoints during development. Test-environment calls require explicit authorization and authorized credentials.
 - Never commit secrets, real personal identifiers, customer records or unredacted invoices.
 - Do not add source-code comments, JSDoc, explanatory inline comments, generated file banners or commented-out code. Express intent through names, types and structure. Put explanations in the documentation. Do not remove legally required third-party notices.
-- Use greek-dev-kit as the README and documentation site title. The shorthand grDK may appear in prose. Do not rename the package or change its license without owner approval.
+- Use Greek Dev Kit as the README and documentation site title. The shorthand grDK may appear in prose. Do not rename the package or change its license without owner approval.
 - Do not use em dashes in authored documentation, messages, examples or UI copy. Preserve verbatim legal texts and externally defined protocol values.
 
 ## Engineering standards
