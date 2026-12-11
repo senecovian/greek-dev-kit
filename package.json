@@ -23,7 +23,7 @@
     "build": "tsdown",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "docs:dev": "vitepress dev docs",
+    "docs:dev": "vitepress dev docs --host 127.0.0.1",
     "docs:build": "vitepress build docs"
   },
   "devDependencies": {
@@ -128,5 +128,8 @@
   },
   "dependencies": {
     "fast-xml-parser": "5.12.1"
+  },
+  "overrides": {
+    "vite": "^6.4.6"
   }
 }
