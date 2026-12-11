@@ -2,7 +2,7 @@
 
 ## Project
 
-grDK (Greek Developer Kit) is a TypeScript library for software built for the Greek market. The package name is `greek-dev-kit`. GitHub is the exclusive distribution channel. Prefer correct, small, maintainable implementations over feature counts.
+Greek Dev Kit is a TypeScript library for software built for the Greek market. The package name is `greek-dev-kit`. GitHub is the exclusive distribution channel. Prefer correct, small, maintainable implementations over feature counts.
 
 These instructions apply throughout the repository. Read the relevant source files, package configuration, contribution guide and documentation before making changes. Do not treat existing documentation or previous agent summaries as proof that an implementation works.
 
@@ -14,7 +14,7 @@ These instructions apply throughout the repository. Read the relevant source fil
 - Never submit real invoices or contact AADE production endpoints during development. Test-environment calls require explicit authorization and authorized credentials.
 - Never commit secrets, real personal identifiers, customer records or unredacted invoices.
 - Do not add source-code comments, JSDoc, explanatory inline comments, generated file banners or commented-out code. Express intent through names, types and structure. Put explanations in the documentation. Do not remove legally required third-party notices.
-- Use Greek Dev Kit as the README and documentation site title. The shorthand grDK may appear in prose. Do not rename the package or change its license without owner approval.
+- Use Greek Dev Kit as the README and documentation site title. Do not rename the package or change its license without owner approval.
 - Do not use em dashes in authored documentation, messages, examples or UI copy. Preserve verbatim legal texts and externally defined protocol values.
 
 ## Engineering standards
