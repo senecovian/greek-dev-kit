@@ -1,7 +1,7 @@
 {
   "name": "greek-dev-kit",
   "version": "0.1.0",
-  "description": "The missing standard library for Greek applications.",
+  "description": "TypeScript utilities for Greek identifiers, text, VAT, dates, addresses and myDATA.",
   "license": "SEE LICENSE IN LICENSE-EXCEPTION",
   "type": "module",
   "private": true,
