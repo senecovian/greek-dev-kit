@@ -15,7 +15,7 @@ The core utilities are designed for Node.js and browsers without imported runtim
 - Address and postal-code search using caller-supplied data.
 - AADE myDATA integration over XML.
 
-## Get grDK from GitHub
+## Get Greek Dev Kit from GitHub
 
 The source code is available exclusively through [GitHub](https://github.com/senecovian/greek-dev-kit). Download the [ZIP archive](https://github.com/senecovian/greek-dev-kit/archive/refs/heads/main.zip) or clone the repository:
 
@@ -52,9 +52,9 @@ Structural validation does not establish that an identifier has been issued. No 
 
 Copyright © 2026 senecovian and contributors.
 
-grDK is licensed under **GNU LGPL version 2.1 only, with a linking and bundling exception**.
+Greek Dev Kit is licensed under **GNU LGPL version 2.1 only, with a linking and bundling exception**.
 
-Commercial and closed-source applications may use and bundle the library without disclosing their independent application code or providing relinking capabilities. When distributing grDK, the obligations concerning the library itself still apply, including making its corresponding source and any modifications available. Third-party licenses remain applicable.
+Commercial and closed-source applications may use and bundle the library without disclosing their independent application code or providing relinking capabilities. When distributing Greek Dev Kit, the obligations concerning the library itself still apply, including making its corresponding source and any modifications available. Third-party licenses remain applicable.
 
 See [LICENSE](LICENSE) and the [linking and bundling exception](#linking-and-bundling-exception) below for the binding terms. No warranty is provided.
 
@@ -65,7 +65,7 @@ See [LICENSE](LICENSE) and the [linking and bundling exception](#linking-and-bun
 
 Copyright (c) 2026 senecovian and contributors.
 
-The grDK library is licensed under the GNU Lesser General Public License, version 2.1 only, as reproduced in the accompanying LICENSE file, together with the following additional permission granted by the copyright holders of grDK.
+The Greek Dev Kit library is licensed under the GNU Lesser General Public License, version 2.1 only, as reproduced in the accompanying LICENSE file, together with the following additional permission granted by the copyright holders of Greek Dev Kit.
 
 You may combine the Library with independent application code by static or dynamic linking, importing, bundling, tree-shaking, transpiling or minifying, and may distribute the resulting application or bundle under license terms of your choice, including proprietary terms. For such a combination, you are exempt from the additional requirements of Section 6 of the LGPL version 2.1. In particular, you need not disclose the source code of independent application code, provide its object files for relinking, or permit reverse engineering or replacement of the Library in the combined application solely because it uses the Library.
 
