@@ -1,4 +1,4 @@
-# grDK: Greek Developer Kit
+# greek-dev-kit
 
 **Ελληνικά** | [English](README.en.md)
 
