@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress';
 
 export default defineConfig({
-  title: 'greek-dev-kit',
+  title: 'Greek Dev Kit',
   description: 'The missing standard library for Greek applications.',
   locales: {
     root: {
