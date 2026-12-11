@@ -5,7 +5,16 @@ import type { XmlElement, XmlObject, XmlValue } from './types';
 const namePattern = /^(?:[A-Za-z_][\w.-]*:)?[A-Za-z_][\w.-]*$/u;
 
 function escapeXml(value: string): string {
-  if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/u.test(value)) throw new TypeError('Invalid XML character');
+  for (const character of value) {
+    const code = character.codePointAt(0);
+    if (code === undefined ||
+        (code !== 0x9 && code !== 0xA && code !== 0xD &&
+         !(code >= 0x20 && code <= 0xD7FF) &&
+         !(code >= 0xE000 && code <= 0xFFFD) &&
+         !(code >= 0x10000 && code <= 0x10FFFF))) {
+      throw new TypeError('Invalid XML character');
+    }
+  }
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 }
 
