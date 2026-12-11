@@ -1,0 +1,105 @@
+import { authHeaders } from './auth';
+import { endpointUrl } from './endpoints';
+import type { MyDataEndpoint } from './endpoints';
+import { MyDataError } from './errors';
+import { parseDocuments, parseSubmission } from './invoices';
+import { checkedDocument, parseXml } from './serializer';
+import type { MyDataDocuments, MyDataEnvironment, MyDataOptions, MyDataQuery, MyDataSubmissionResult, XmlElement, XmlObject } from './types';
+
+function markValue(value: string, allowZero = false): string {
+  if (!/^\d{1,19}$/.test(value) || BigInt(value) > 9223372036854775807n || (!allowZero && BigInt(value) === 0n)) throw new RangeError('Invalid MARK');
+  return value;
+}
+
+async function readLimited(response: Response, maxBytes: number): Promise<string> {
+  const reader = response.body?.getReader();
+  if (!reader) throw new MyDataError('xml', 'Missing response body');
+  const decoder = new TextDecoder('utf-8', { fatal: true });
+  let size = 0;
+  let result = '';
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) return result + decoder.decode();
+      size += value.byteLength;
+      if (size > maxBytes) {
+        await reader.cancel();
+        throw new MyDataError('response-too-large', 'AADE response exceeds configured size');
+      }
+      result += decoder.decode(value, { stream: true });
+    }
+  } finally {
+    reader.releaseLock();
+  }
+}
+
+export class MyDataClient {
+  readonly #headers: Headers;
+  readonly #fetch: typeof globalThis.fetch;
+  readonly #environment: MyDataEnvironment;
+  readonly #timeoutMs: number;
+  readonly #maxResponseBytes: number;
+
+  constructor(options: MyDataOptions) {
+    if (typeof window !== 'undefined') throw new Error('myDATA is server-side only');
+    this.#headers = authHeaders(options.userId, options.subscriptionKey);
+    this.#fetch = options.fetch ?? globalThis.fetch.bind(globalThis);
+    this.#environment = options.environment ?? 'test';
+    this.#timeoutMs = options.timeoutMs ?? 30000;
+    this.#maxResponseBytes = options.maxResponseBytes ?? 16 * 1024 * 1024;
+    if (!Number.isSafeInteger(this.#timeoutMs) || this.#timeoutMs < 1 || this.#timeoutMs > 2147483647 ||
+        !Number.isSafeInteger(this.#maxResponseBytes) || this.#maxResponseBytes < 1) throw new RangeError('Invalid request limits');
+    endpointUrl(this.#environment, 'RequestDocs');
+  }
+
+  async #request(endpoint: MyDataEndpoint, method: 'GET' | 'POST', query?: Record<string, string | undefined>, body?: string): Promise<XmlObject> {
+    const url = endpointUrl(this.#environment, endpoint);
+    for (const [key, value] of Object.entries(query ?? {})) {
+      if (value !== undefined) url.searchParams.set(key, value);
+    }
+    const headers = new Headers(this.#headers);
+    if (body !== undefined) headers.set('Content-Type', 'application/xml; charset=utf-8');
+    const signal = AbortSignal.timeout(this.#timeoutMs);
+    try {
+      const response = await this.#fetch(url, { method, headers, body, signal, redirect: 'error', cache: 'no-store' });
+      if (!response.ok) {
+        if (response.body) await response.body.cancel().catch(() => undefined);
+        throw new MyDataError(response.status === 429 ? 'rate-limit' : 'http', 'AADE request failed', response.status, response.headers.get('Retry-After') ?? undefined);
+      }
+      return parseXml(await readLimited(response, this.#maxResponseBytes));
+    } catch (error) {
+      if (error instanceof MyDataError) throw error;
+      if (signal.aborted) throw new MyDataError('timeout', 'AADE request timed out; submission outcome may be unknown');
+      throw new MyDataError('network', 'AADE request failed; submission outcome may be unknown');
+    }
+  }
+
+  async sendInvoices(document: string | XmlElement): Promise<MyDataSubmissionResult> {
+    return parseSubmission(await this.#request('SendInvoices', 'POST', undefined, checkedDocument(document, 'InvoicesDoc')));
+  }
+
+  async sendIncomeClassification(document: string | XmlElement): Promise<MyDataSubmissionResult> {
+    return parseSubmission(await this.#request('SendIncomeClassification', 'POST', undefined, checkedDocument(document, 'IncomeClassificationsDoc')));
+  }
+
+  async sendExpensesClassification(document: string | XmlElement): Promise<MyDataSubmissionResult> {
+    return parseSubmission(await this.#request('SendExpensesClassification', 'POST', undefined, checkedDocument(document, 'ExpensesClassificationsDoc')));
+  }
+
+  async cancelInvoice(mark: string, entityVatNumber?: string): Promise<MyDataSubmissionResult> {
+    return parseSubmission(await this.#request('CancelInvoice', 'POST', { mark: markValue(mark), entityVatNumber }));
+  }
+
+  async requestDocs(query: MyDataQuery): Promise<MyDataDocuments> {
+    return this.#documents('RequestDocs', query);
+  }
+
+  async requestTransmittedDocs(query: MyDataQuery): Promise<MyDataDocuments> {
+    return this.#documents('RequestTransmittedDocs', query);
+  }
+
+  async #documents(endpoint: 'RequestDocs' | 'RequestTransmittedDocs', query: MyDataQuery): Promise<MyDataDocuments> {
+    const params = { ...query, mark: markValue(query.mark, true), maxMark: query.maxMark === undefined ? undefined : markValue(query.maxMark, true) };
+    return parseDocuments(await this.#request(endpoint, 'GET', params));
+  }
+}

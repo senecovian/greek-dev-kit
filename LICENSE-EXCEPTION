@@ -1,0 +1,15 @@
+grDK Linking and Bundling Exception
+
+Copyright (c) 2026 senecovian and contributors.
+
+The grDK library is licensed under the GNU Lesser General Public License, version 2.1 only, as reproduced in the accompanying LICENSE file, together with the following additional permission granted by the copyright holders of grDK.
+
+You may combine the Library with independent application code by static or dynamic linking, importing, bundling, tree-shaking, transpiling or minifying, and may distribute the resulting application or bundle under license terms of your choice, including proprietary terms. For such a combination, you are exempt from the additional requirements of Section 6 of the LGPL version 2.1. In particular, you need not disclose the source code of independent application code, provide its object files for relinking, or permit reverse engineering or replacement of the Library in the combined application solely because it uses the Library.
+
+An independent application is a work that uses the Library but is not otherwise derived from the Library. This permission does not change the license of the Library itself or of modifications to it. When distributing the Library or a modified version of it, whether separately or as part of a combined application, you must preserve its applicable copyright and license notices, include a copy of the LGPL version 2.1 and this exception, and make the complete corresponding source code of the distributed Library, including your modifications and the scripts needed to build it, available under the LGPL version 2.1 in accordance with Sections 1, 2 and 4, as applicable. This requirement concerns the Library, not independent application code.
+
+This exception grants permission only for copyright interests that the granting copyright holders are entitled to license. It does not change the license obligations of third-party components or remove obligations arising for reasons other than the use of the Library.
+
+A person modifying the Library may extend this exception to their modifications, but is not required to do so. If they do not extend the exception, the modified Library must be identified accordingly.
+
+Read this exception together with LICENSE. The original LGPL version 2.1 text is unchanged.
