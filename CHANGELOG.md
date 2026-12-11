@@ -1,17 +1,17 @@
-# Changelog
+# Ιστορικό αλλαγών
 
-[Ελληνικά](CHANGELOG.el.md) | **English**
+**Ελληνικά** | [English](CHANGELOG.en.md)
 
-## Unreleased: 0.1.0
+## 0.1.0 (υπό ανάπτυξη)
 
-- Initial TypeScript project and modular core utilities.
-- Structural Greek identifier and IBAN validation.
-- Greek text normalization and transliteration.
-- Decimal VAT arithmetic and 2026 rate snapshot.
-- Gregorian date utilities and Orthodox holidays.
-- Caller-supplied postal data providers.
-- Server-side myDATA XML transport.
-- Initial documentation and package export configuration.
-- Bilingual documentation and grDK branding.
+- Αρχική οργάνωση του έργου σε TypeScript.
+- Έλεγχος ΑΦΜ, ΑΜΚΑ, IBAN και ταχυδρομικού κώδικα.
+- Κανονικοποίηση ελληνικού κειμένου και μετατροπή Greeklish.
+- Υπολογισμοί ΦΠΑ με δεκαδική ακρίβεια και συντελεστές για το 2026.
+- Ορθόδοξο Πάσχα, αργίες και εργάσιμες ημέρες.
+- Αναζήτηση σε ταχυδρομικά δεδομένα που παρέχει ο χρήστης.
+- Διασύνδεση myDATA μέσω XML στον server.
+- Ρυθμίσεις πακέτου και δίγλωσση τεκμηρίωση με προεπιλογή τα ελληνικά στο αποθετήριο.
+- Άδεια LGPL 2.1 με εξαίρεση σύνδεσης και ενσωμάτωσης κώδικα.
 
-Not released; compilation, linting, integration verification and automated testing remain outstanding.
+Η έκδοση δεν έχει δημοσιευτεί. Εκκρεμούν η μεταγλώττιση, οι έλεγχοι κώδικα και οι δοκιμές.

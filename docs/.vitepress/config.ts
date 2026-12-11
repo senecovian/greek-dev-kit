@@ -26,7 +26,7 @@ export default defineConfig({
     el: {
       label: 'Ελληνικά',
       lang: 'el',
-      description: 'Η πρότυπη βιβλιοθήκη που λείπει από τις ελληνικές εφαρμογές.',
+      description: 'Η βιβλιοθήκη που έλειπε από τις ελληνικές εφαρμογές.',
       themeConfig: {
         nav: [
           { text: 'API', link: '/el/api' },
@@ -35,7 +35,7 @@ export default defineConfig({
         ],
         sidebar: [
           { text: 'Πρώτα βήματα', link: '/el/' },
-          { text: 'Αναφορά API', link: '/el/api' },
+          { text: 'Οδηγός API', link: '/el/api' },
           { text: 'Πηγές και περιορισμοί', link: '/el/sources' }
         ],
         outline: { label: 'Σε αυτή τη σελίδα' },

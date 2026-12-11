@@ -1,7 +1,9 @@
-# Security
+# Ασφάλεια
 
-[Ελληνικά](SECURITY.el.md) | **English**
+**Ελληνικά** | [English](SECURITY.en.md)
 
-This project is not yet a production release. Report suspected security issues privately to the repository owner using GitHub private vulnerability reporting if enabled. Do not include personal data, credentials or unredacted invoices.
+Το έργο βρίσκεται ακόμη υπό ανάπτυξη. Αν εντοπίσετε πιθανή ευπάθεια, ενημερώστε ιδιωτικά τον ιδιοκτήτη του αποθετηρίου μέσω του GitHub, εφόσον είναι ενεργή η ιδιωτική αναφορά ευπαθειών. Μη συμπεριλάβετε προσωπικά δεδομένα, διαπιστευτήρια ή πραγματικά παραστατικά με εμφανή στοιχεία.
 
-Use the myDATA entry point only on trusted servers. Store credentials in a secret manager or environment variables. Never embed credentials in browser bundles. Default to the test environment and require explicit application-level authorization for live financial submissions. Do not retry failed writes without reconciliation.
+Χρησιμοποιείτε το myDATA μόνο σε έμπιστους servers. Αποθηκεύετε τα κλειδιά πρόσβασης σε μεταβλητές περιβάλλοντος ή σε υπηρεσία ασφαλούς διαχείρισης μυστικών. Μην τα ενσωματώνετε στον κώδικα που αποστέλλεται στον browser.
+
+Χρησιμοποιείτε κατά προεπιλογή το δοκιμαστικό περιβάλλον της ΑΑΔΕ. Για πραγματικές υποβολές απαιτείται ρητή εξουσιοδότηση από την εφαρμογή. Αν αποτύχει μια υποβολή, ελέγξτε πρώτα αν έχει ήδη καταχωριστεί στην ΑΑΔΕ πριν την επαναλάβετε.

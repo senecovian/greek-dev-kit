@@ -1,16 +1,25 @@
 # grDK: Greek Developer Kit
 
-[Ελληνικά](README.el.md) | **English**
+**Ελληνικά** | [English](README.en.md)
 
-The missing standard library for Greek applications.
+Η βιβλιοθήκη που έλειπε από τις ελληνικές εφαρμογές.
 
-grDK is a modular TypeScript toolkit for Greek e-commerce, accounting, fintech and general applications. Core utilities are designed for Node.js and browsers, with no imported runtime libraries. The myDATA transport is a separate Node.js entry point.
+Το grDK είναι μια βιβλιοθήκη TypeScript για προγραμματιστές που αναπτύσσουν εφαρμογές για την ελληνική αγορά. Συγκεντρώνει σε ένα πακέτο λειτουργίες που συναντάμε συχνά σε ηλεκτρονικά καταστήματα, λογιστικά προγράμματα, εφαρμογές πληρωμών και διασυνδέσεις με δημόσιες υπηρεσίες.
 
-**Development status:** 0.1.0 is not published. Builds, types, linting and tests have not yet been executed. Do not rely on this branch for live tax reporting or production validation.
+Οι βασικές λειτουργίες δεν χρειάζονται εξωτερικές βιβλιοθήκες κατά την εκτέλεση και έχουν σχεδιαστεί για χρήση τόσο σε Node.js όσο και στον browser. Η διασύνδεση με το myDATA λειτουργεί αποκλειστικά στον server.
 
-## Getting started
+## Λειτουργίες
 
-After the first approved release:
+- Έλεγχος ΑΦΜ, ΑΜΚΑ, IBAN και μορφής ταχυδρομικού κώδικα.
+- Μετατροπή ελληνικών σε Greeklish και αντίστροφα, αφαίρεση τόνων και κανονικοποίηση κειμένου.
+- Υπολογισμός ΦΠΑ με δεκαδική ακρίβεια και μορφοποίηση χρηματικών ποσών.
+- Υπολογισμός ορθόδοξου Πάσχα, αργιών και εργάσιμων ημερών.
+- Αναζήτηση διευθύνσεων και ταχυδρομικών κωδίκων με δεδομένα που παρέχει ο χρήστης.
+- Διασύνδεση με το myDATA της ΑΑΔΕ μέσω XML.
+
+## Εγκατάσταση
+
+Μετά την πρώτη δημοσίευση στο npm:
 
 ```sh
 npm install greek-dev-kit
@@ -24,14 +33,26 @@ normalizeGreek('Θεσσαλονίκη');
 getOrthodoxEaster(2026);
 ```
 
-Individual entry points: `greek-dev-kit/validators`, `/text`, `/finance`, `/calendar`, `/addresses` and the Node-only `/mydata`.
+Μπορείτε επίσης να εισάγετε μόνο τις ενότητες που χρειάζεστε: `greek-dev-kit/validators`, `/text`, `/finance`, `/calendar`, `/addresses` και `/mydata` (μόνο για Node.js).
 
-## Documentation
+## Τεκμηρίωση
 
-See [API reference](docs/api.md), [sources and limitations](docs/sources.md), and [manual development and release instructions](CONTRIBUTING.md).
+Δείτε τον [οδηγό API](docs/el/api.md), τις [πηγές και τους περιορισμούς](docs/el/sources.md) και τις [οδηγίες συνεισφοράς και δημοσίευσης](CONTRIBUTING.md).
 
-## License
+## Κατάσταση ανάπτυξης
 
-Copyright © 2026 senecovian and contributors.
+Η έκδοση 0.1.0 βρίσκεται υπό ανάπτυξη και δεν έχει δημοσιευτεί. Εκκρεμούν οι έλεγχοι μεταγλώττισης, τύπων, ποιότητας κώδικα και ορθής λειτουργίας, καθώς και η πλήρης επαλήθευση των προδιαγραφών myDATA. Δεν συνιστάται ακόμη η χρήση σε παραγωγή.
 
-Licensed under the GNU Lesser General Public License version 2.1 only (LGPL-2.1-only). See [LICENSE](LICENSE). Use in proprietary applications is subject to LGPL compliance, including applicable redistribution and relinking requirements. No warranty is provided.
+Ο έλεγχος ενός αναγνωριστικού δεν επιβεβαιώνει ότι έχει εκδοθεί από την αρμόδια αρχή. Δεν περιλαμβάνεται έτοιμη βάση ταχυδρομικών κωδίκων.
+
+## Άδεια χρήσης
+
+Copyright © 2026 senecovian και συνεισφέροντες.
+
+Το grDK διατίθεται με την **GNU LGPL έκδοση 2.1 αποκλειστικά, με ειδική εξαίρεση για σύνδεση και ενσωμάτωση κώδικα (linking and bundling exception)**.
+
+Μπορείτε να χρησιμοποιήσετε τη βιβλιοθήκη σε εμπορικές εφαρμογές και εφαρμογές κλειστού κώδικα, ακόμη και όταν ενσωματώνεται στο τελικό JavaScript bundle. Δεν απαιτείται να δημοσιεύσετε τον ανεξάρτητο κώδικα της εφαρμογής σας ή να παρέχετε δυνατότητα επανασύνδεσης της βιβλιοθήκης.
+
+Αν διανέμετε το grDK, οφείλετε να τηρείτε τους όρους που αφορούν τη διανομή της ίδιας της βιβλιοθήκης και να διαθέτετε τον αντίστοιχο πηγαίο κώδικά της, μαζί με τυχόν αλλαγές σας. Οι άδειες τρίτων εξαρτήσεων εξακολουθούν να ισχύουν.
+
+Οι πλήρεις όροι βρίσκονται στα αρχεία [LICENSE](LICENSE) και [LICENSE-EXCEPTION](LICENSE-EXCEPTION). Σε περίπτωση διαφοράς υπερισχύει το αγγλικό νομικό κείμενο. Η βιβλιοθήκη παρέχεται χωρίς εγγύηση.

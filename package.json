@@ -2,7 +2,7 @@
   "name": "greek-dev-kit",
   "version": "0.1.0",
   "description": "The missing standard library for Greek applications.",
-  "license": "LGPL-2.1-only",
+  "license": "SEE LICENSE IN LICENSE-EXCEPTION",
   "type": "module",
   "private": true,
   "sideEffects": false,
@@ -12,7 +12,12 @@
   "files": [
     "dist",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "LICENSE-EXCEPTION",
+    "README.en.md",
+    "src",
+    "tsconfig.json",
+    "tsdown.config.ts"
   ],
   "scripts": {
     "build": "tsdown",

@@ -34,4 +34,4 @@ No redistributable address dataset was verified, so none is distributed. Users m
 
 ## Licensing
 
-grDK is LGPL-2.1-only. No third-party address datasets or specification documents are redistributed. Source links are references, not embedded copies. Dependencies have their own licensing obligations.
+grDK is licensed under LGPL-2.1-only with a custom linking and bundling exception. See LICENSE and LICENSE-EXCEPTION at the repository root for the binding terms. Independent applications may remain proprietary; the library itself and distributed modifications remain subject to LGPL requirements. The exception is specific to grDK and is not an independently reviewed standard SPDX exception. No third-party address datasets or specification documents are redistributed. Source links are references, not embedded copies. Dependencies have their own licensing obligations.
