@@ -10,9 +10,10 @@ By submitting a contribution, you agree to license your contribution under [LGPL
 
 Download the source from [GitHub](https://github.com/senecovian/greek-dev-kit) as a ZIP or clone it with Git, then open the project directory. Node.js 22.12 or later is required.
 
-Run npm install with a supported Node.js version. Generate and commit the genuine npm package-lock.json after dependency review.
+Install dependencies from the committed lockfile and run the local checks:
 
 ```sh
+npm ci
 npm run typecheck
 npm run lint
 npm run build
@@ -35,7 +36,7 @@ For version 0.1.0, this creates `greek-dev-kit-0.1.0.tgz`. From your application
 npm install /path/to/greek-dev-kit/greek-dev-kit-0.1.0.tgz
 ```
 
-Replace the example path with the actual archive path. This procedure has not yet been verified locally.
+Replace the example path with the actual archive path.
 
 ## GitHub releases
 
