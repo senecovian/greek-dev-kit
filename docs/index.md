@@ -13,7 +13,7 @@ git clone --branch main https://github.com/senecovian/greek-dev-kit.git
 cd greek-dev-kit
 ```
 
-Extract the ZIP archive if you downloaded it instead. For local builds and installation into another application, follow the [local development instructions](https://github.com/senecovian/greek-dev-kit/blob/main/CONTRIBUTING.en.md). Node.js 22.12 or later is required. The build procedure has not yet been verified.
+Extract the ZIP archive if you downloaded it instead. For local builds and installation into another application, follow the [local development instructions](https://github.com/senecovian/greek-dev-kit/blob/main/CONTRIBUTING.en.md). Node.js 22.12 or later is required.
 
 ## Usage
 
@@ -25,4 +25,4 @@ calculateVAT('19.99', 24);
 getHolidays(2026);
 ```
 
-See the [API reference](/api) and [sources and limitations](/sources). Never use unverified development builds for financial submissions.
+See the [API reference](/api) and [sources and limitations](/sources).
