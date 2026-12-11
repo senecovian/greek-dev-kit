@@ -7,7 +7,7 @@ Reviewed 2026-12-11. Recheck all legal, tax and technical specifications before 
 - [OECD Greece TIN information](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/greece-tin.pdf) establishes the AFM format.
 - [Greek Parliament AMKA description](https://www.hellenicparliament.gr/UserFiles/a08fc2dd-61a9-4a83-b09a-09f4c564609d/es20130514.pdf) describes the birth-date, serial and check-digit structure.
 - [python-stdnum Greek VAT](https://arthurdejong.org/python-stdnum/doc/2.1/stdnum.gr.vat) and [AMKA](https://arthurdejong.org/python-stdnum/doc/2.1/stdnum.gr.amka) document commonly implemented checks. An authoritative publication of the exact AFM and AMKA checksum algorithms was not located. The algorithms need independent verification before release.
-- [SWIFT IBAN Registry release 103](https://www.swift.com/sites/default/files/files/iban-registry_4.pdf) specifies ISO 13616 country formats and MOD97-10. Greek structure is checked; other countries currently use length and checksum only and require full BBAN-pattern verification before production.
+- [SWIFT IBAN Registry release 103](https://www.swift.com/sites/default/files/files/iban-registry_4.pdf) specifies ISO 13616 country formats and MOD97-10. The implementation checks all 89 registered country structures and MOD97-10. Country patterns were cross-checked against the [registry-derived reference](https://camreader.com/guides/iban-regex); national BBAN checks and account issuance are outside the scope. Verify against the official country examples during final testing.
 - Postal code validation is format-only; it does not check assignment.
 
 ## Greek text

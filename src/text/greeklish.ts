@@ -43,6 +43,7 @@ export function toGreeklish(value: string, mode: GreeklishMode = 'standard'): st
 
 export function fromGreeklish(value: string): string {
   return value.replace(/[A-Za-z38]+/g, word => {
+    if (!/[A-Za-z]/.test(word)) return word;
     let output = '';
     for (let i = 0; i < word.length; i++) {
       const pair = word.slice(i, i + 2);

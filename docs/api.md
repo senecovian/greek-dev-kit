@@ -8,7 +8,7 @@ All inputs are strings to retain leading zeroes. A true result is a structural c
 | --- | --- |
 | validateAFM(value) | Boolean; accepts a nine-digit AFM, optionally prefixed EL. |
 | validateAMKA(value) | Boolean; checks eleven digits, a possible DDMMYY date and Luhn checksum. |
-| validateIBAN(value) | Boolean; checks known country length and MOD97-10, plus Greek BBAN format. |
+| validateIBAN(value) | Boolean; checks registered country BBAN format and MOD97-10. |
 | validateGreekIBAN(value) | Boolean; restricts validation to GR. |
 | formatIBAN(value) | Validates and returns groups of four; throws RangeError on invalid input. |
 | validatePostalCode(value) | Boolean; five ASCII digits with an optional space after the third digit. |
