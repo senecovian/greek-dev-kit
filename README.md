@@ -1,8 +1,10 @@
-# GrDK — Greek Developer Kit
+# grDK: Greek Developer Kit
+
+[Ελληνικά](README.el.md) | **English**
 
 The missing standard library for Greek applications.
 
-GrDK is a modular TypeScript toolkit for Greek e-commerce, accounting, fintech and general applications. Core utilities are designed for Node.js and browsers, with no imported runtime libraries. The myDATA transport is a separate Node.js entry point.
+grDK is a modular TypeScript toolkit for Greek e-commerce, accounting, fintech and general applications. Core utilities are designed for Node.js and browsers, with no imported runtime libraries. The myDATA transport is a separate Node.js entry point.
 
 **Development status:** 0.1.0 is not published. Builds, types, linting and tests have not yet been executed. Do not rely on this branch for live tax reporting or production validation.
 

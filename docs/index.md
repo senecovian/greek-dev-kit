@@ -1,8 +1,10 @@
 # Greek Developer Kit
 
+[Ελληνικά](/el/) | **English**
+
 A TypeScript library for Greek identifiers, transliteration, VAT, dates, postal addresses and AADE myDATA integration.
 
-GrDK is currently an unreleased implementation. Install dependencies and build locally from the repository. When an approved npm release exists, install with `npm install greek-dev-kit`.
+grDK is currently an unreleased implementation. Install dependencies and build locally from the repository. When an approved npm release exists, install with `npm install greek-dev-kit`.
 
 ```ts
 import { toGreeklish, calculateVAT, getHolidays } from 'greek-dev-kit';

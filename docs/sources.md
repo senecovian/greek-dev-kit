@@ -1,5 +1,7 @@
 # Sources and limitations
 
+[Ελληνικά](/el/sources) | **English**
+
 Reviewed 2026-12-11. Recheck all legal, tax and technical specifications before release.
 
 ## Identifiers
@@ -32,4 +34,4 @@ No redistributable address dataset was verified, so none is distributed. Users m
 
 ## Licensing
 
-GrDK is LGPL-2.1-only. No third-party address datasets or specification documents are redistributed. Source links are references, not embedded copies. Dependencies have their own licensing obligations.
+grDK is LGPL-2.1-only. No third-party address datasets or specification documents are redistributed. Source links are references, not embedded copies. Dependencies have their own licensing obligations.

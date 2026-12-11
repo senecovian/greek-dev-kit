@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased — 0.1.0
+[Ελληνικά](CHANGELOG.el.md) | **English**
+
+## Unreleased: 0.1.0
 
 - Initial TypeScript project and modular core utilities.
 - Structural Greek identifier and IBAN validation.
@@ -10,5 +12,6 @@
 - Caller-supplied postal data providers.
 - Server-side myDATA XML transport.
 - Initial documentation and package export configuration.
+- Bilingual documentation and grDK branding.
 
 Not released; compilation, linting, integration verification and automated testing remain outstanding.

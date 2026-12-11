@@ -1,6 +1,8 @@
 # Contributing
 
-Use TypeScript strict mode, named exports, minimal dependencies and English documentation. Keep source code free of comments as requested by the project owner. Document public behavior in the API guide. Do not commit identifiers, credentials or customer data.
+[Ελληνικά](CONTRIBUTING.el.md) | **English**
+
+Use TypeScript strict mode, named exports, minimal dependencies and English source identifiers and bilingual English and Greek documentation. Keep source code free of comments as requested by the project owner. Document public behavior in the API guide. Do not commit identifiers, credentials or customer data.
 
 ## Local development
 

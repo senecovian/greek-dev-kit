@@ -1,5 +1,7 @@
 # API reference
 
+[Ελληνικά](/el/api) | **English**
+
 ## Validators
 
 All inputs are strings to retain leading zeroes. A true result is a structural check, not an issuance or ownership check.
