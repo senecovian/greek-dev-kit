@@ -1,4 +1,4 @@
-# Greek Developer Kit
+# greek-dev-kit
 
 [Ελληνικά](/el/) | **English**
 
