@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress';
 
 export default defineConfig({
-  title: 'grDK',
+  title: 'greek-dev-kit',
   description: 'The missing standard library for Greek applications.',
   locales: {
     root: {
