@@ -26,17 +26,17 @@ For spelling see [Greek numerals](https://ebooks.edu.gr/ebooks/v/html/8547/2354/
 
 ## Address data
 
-No redistributable address dataset was verified, so none is distributed. Users must verify licensing, accuracy and update dates for any records they supply. Do not commit proprietary or personal data. Search supports accent-insensitive Greek and heuristic Greeklish but does not guarantee official street formatting or fuzzy correction.
+Greek Dev Kit includes no address database because redistribution rights could not be verified. Users must verify licensing, accuracy and update dates for any records they supply. Do not commit proprietary or personal data. Search supports accent-insensitive Greek and heuristic Greeklish but does not guarantee official street formatting or fuzzy correction.
 
 ## Phones, documents and businesses
 
 [EETT’s allocation table](https://www.eett.gr/en/operators/electronic-communications/numbering/allocation-of-numbers/) lists number ranges. The [Passport Directorate](https://www.passport.gov.gr/passports/SearchStolenLostPassGr/) describes passport numbers. For plates see [decision B/24177/667/2000, section ΙΓ](https://gdme.crete.gov.gr/wp-content/uploads/2019/02/Yp_Apofasi_B_24177_667_2000_FEK_36_B.pdf#page=6) and [in.gr](https://www.in.gr/2024/10/18/go-fun/perierga/ti-simainoun-ta-grammata-stis-pinakides-kykloforias-ton-aytokiniton) as a secondary source for the shared letters. See also the [GEMI number format](https://www.government.gov.gr/%CF%80%CF%81%CF%89%CF%84%CE%B9%CE%AC-%CF%84%CE%B7%CF%82-%CE%B5%CE%BB%CE%BB%CE%AC%CE%B4%CE%B1%CF%82-%CF%83%CF%84%CE%B7-%CE%B4%CE%B9%CE%B1%CF%83%CF%8D%CE%BD%CE%B4%CE%B5%CF%83%CE%B7-%CF%84%CE%BF%CF%85/) and [legal forms](https://www.businessportal.gr/%CE%B8%CE%AD%CE%BB%CF%89-%CE%BD%CE%B1-%CF%83%CF%85%CF%83%CF%84%CE%AE%CF%83%CF%89-%CE%BC%CE%B9%CE%B1-%CE%BD%CE%AD%CE%B1-%CE%B5%CF%80%CE%B9%CF%87%CE%B5%CE%AF%CF%81%CE%B7%CF%83%CE%B7/).
 
+Registry lookups follow [ΓΕΜΗ Open Data v1, getCompanyByArGemi](https://opendata-api.businessportal.gr/opendata/docs/) and [VIES checkVat](https://ec.europa.eu/taxation_customs/vies/checkVatService.wsdl).
+
 ## Payments
 
 Check digits follow the [Central Bank of Cyprus IBAN manual](https://www.centralbank.cy/images/media/pdf_el/manual_gr3.pdf#page=13) and [Finance Finland’s RF guide, October 2023](https://www.finanssiala.fi/wp-content/uploads/2024/04/structure-of-the-rf-creditor-reference-iso-11649.pdf). QR text follows the field order in [EPC069-12 version 3.1, section 2.2](https://www.europeanpaymentscouncil.eu/sites/default/files/kb/file/2024-03/EPC069-12%20v3.1%20Quick%20Response%20Code%20-%20Guidelines%20to%20Enable%20the%20Data%20Capture%20for%20the%20Initiation%20of%20an%20SCT.pdf#page=5).
-
-Registry lookups follow [ΓΕΜΗ Open Data v1, getCompanyByArGemi](https://opendata-api.businessportal.gr/opendata/docs/) and [VIES checkVat](https://ec.europa.eu/taxation_customs/vies/checkVatService.wsdl).
 
 ## myDATA
 
@@ -48,4 +48,4 @@ In sections 4.2.6 and 4.2.7 the example URLs use `counterVatNumber`. The client 
 
 ## Licensing
 
-grDK is licensed under LGPL-2.1-only with a custom linking and bundling exception. See [LICENSE](https://github.com/senecovian/greek-dev-kit/blob/main/LICENSE) and the [exception in the README](https://github.com/senecovian/greek-dev-kit/blob/main/README.en.md#linking-and-bundling-exception) for the binding terms. Independent applications may remain proprietary; the library itself and distributed modifications remain subject to LGPL requirements. The exception is specific to grDK and is not an independently reviewed standard SPDX exception. No third-party address datasets or specification documents are redistributed. Source links are references, not embedded copies. Dependencies have their own licensing obligations.
+Greek Dev Kit is licensed under LGPL-2.1-only with a custom linking and bundling exception. See [LICENSE](https://github.com/senecovian/greek-dev-kit/blob/main/LICENSE) and the [exception in the README](https://github.com/senecovian/greek-dev-kit/blob/main/README.en.md#linking-and-bundling-exception) for the binding terms. Independent applications may remain proprietary. The library itself and distributed modifications remain subject to LGPL requirements. The exception is specific to Greek Dev Kit. Legal review is still pending. No third-party address datasets or specification documents are redistributed. Dependencies have their own licensing obligations.

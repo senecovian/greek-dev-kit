@@ -2,51 +2,47 @@
 
 [Ελληνικά](README.md) | **English**
 
-A TypeScript library for applications in the Greek market.
+Greek Dev Kit is a TypeScript library for validating Greek identifiers, working with Greek text, calculating VAT and counting working days.
 
-The core utilities are designed for Node.js and browsers without imported runtime libraries. The myDATA integration is server-side only.
+## Download and installation
 
-## Features
-
-- AFM, AMKA, IBAN and postal-code format validation.
-- Greeklish conversion, accent removal and text normalization.
-- Decimal VAT calculations and currency formatting.
-- Orthodox Easter, public holidays and working days.
-- Address and postal-code search using caller-supplied data.
-- AADE myDATA integration over XML.
-
-## Get Greek Dev Kit from GitHub
-
-The source code is available exclusively through [GitHub](https://github.com/senecovian/greek-dev-kit). Download the [ZIP archive](https://github.com/senecovian/greek-dev-kit/archive/refs/heads/main.zip) or clone the repository:
+Greek Dev Kit is available only on [GitHub](https://github.com/senecovian/greek-dev-kit). Download and extract the [ZIP archive](https://github.com/senecovian/greek-dev-kit/archive/refs/heads/main.zip) or clone the repository.
 
 ```sh
 git clone --branch main https://github.com/senecovian/greek-dev-kit.git
 cd greek-dev-kit
 ```
 
-Extract the ZIP archive if you downloaded it instead. For local builds and installation into another application, follow the [local development instructions](CONTRIBUTING.en.md). Node.js 22.12 or later is required.
+Local builds require Node.js 22.12 or later. Follow the [build and installation instructions](CONTRIBUTING.en.md) to use the library in another project.
 
-## Usage
+## Calculate VAT from a Greek price
 
 ```ts
-import { calculateVAT, normalizeGreek, getOrthodoxEaster } from 'greek-dev-kit';
+import { calculateVAT, parseGreekNumber } from 'greek-dev-kit/finance';
 
-calculateVAT('100.00', 24);
-normalizeGreek('Θεσσαλονίκη');
-getOrthodoxEaster(2026);
+const net = parseGreekNumber('19,99');
+const invoice = calculateVAT(net, 24);
 ```
 
-Individual entry points: `greek-dev-kit/validators`, `/text`, `/finance`, `/calendar`, `/addresses`, `/banking`, `/business`, `/privacy`, `/interchange`, `/registries` and `/mydata` (Node.js only).
+For a net price of €19.99 at 24%, `invoice.vat` is `'4.80'` and `invoice.gross` is `'24.79'`. Both amounts are decimal strings.
 
-## Documentation
+## Modules
 
-See the [API reference](docs/api.md), [sources and limitations](docs/sources.md), and [contribution and release guide](CONTRIBUTING.en.md).
+In browsers and Node.js, import functions from `greek-dev-kit` or from the individual module.
 
-## Limitations
+| Modules | Use |
+| --- | --- |
+| `validators`, `privacy` | Validate and mask identifiers |
+| `text`, `interchange` | Transliterate Greek, spell out numbers and convert CSV files and encodings |
+| `finance`, `banking` | Calculate VAT and installments, work with Greek IBANs and RF references |
+| `calendar` | Find holidays and calculate deadlines |
+| `addresses`, `business` | Search your own address and business records |
 
-Version 0.1.0 is under development. Functional correctness and myDATA specification compliance have not been fully verified. Production use is not yet recommended.
+Two imports require a Node.js server. Use `greek-dev-kit/registries` for GEMI and VIES lookups and `greek-dev-kit/mydata` for AADE requests. Keep credentials on the server.
 
-Structural validation does not establish that an identifier has been issued. No postal-code database is bundled.
+Version 0.1.0 is under development. Local checks cannot establish whether an identifier was issued. The myDATA client validates a subset of AADE’s XML requirements.
+
+[API reference](docs/api.md) | [Sources and limitations](docs/sources.md)
 
 ## License
 

@@ -26,17 +26,17 @@
 
 ## Δεδομένα διευθύνσεων
 
-Δεν βρέθηκε ακόμη βάση διευθύνσεων με επιβεβαιωμένο δικαίωμα αναδιανομής, γι' αυτό το grDK δεν περιλαμβάνει τέτοια δεδομένα. Ελέγξτε την άδεια χρήσης, την ακρίβεια και την ημερομηνία ενημέρωσης της βάσης που θα χρησιμοποιήσετε. Μην ανεβάζετε προσωπικά δεδομένα ή δεδομένα τρίτων χωρίς άδεια. Η αναζήτηση αγνοεί τους τόνους και υποστηρίζει Greeklish, αλλά δεν εγγυάται την επίσημη γραφή μιας οδού ούτε διορθώνει όλα τα ορθογραφικά λάθη.
+Το Greek Dev Kit δεν περιλαμβάνει βάση διευθύνσεων, καθώς δεν έχει επιβεβαιωθεί το δικαίωμα αναδιανομής των δεδομένων. Ελέγξτε την άδεια χρήσης, την ακρίβεια και την ημερομηνία ενημέρωσης της βάσης που θα χρησιμοποιήσετε. Μην ανεβάζετε προσωπικά δεδομένα ή δεδομένα τρίτων χωρίς άδεια. Η αναζήτηση αγνοεί τους τόνους και υποστηρίζει Greeklish, αλλά δεν εγγυάται την επίσημη γραφή μιας οδού ούτε διορθώνει όλα τα ορθογραφικά λάθη.
 
 ## Τηλέφωνα, έγγραφα και επιχειρήσεις
 
 Η [ΕΕΤΤ](https://www.eett.gr/parochoi/ilektronikes-epikoinonies/arithmodotisi/ekchoriseis-arithmon/) δημοσιεύει τις σειρές αριθμών. Η [Διεύθυνση Διαβατηρίων](https://www.passport.gov.gr/passports/SearchStolenLostPassGr/) περιγράφει τη μορφή αριθμού διαβατηρίου. Για τις πινακίδες χρησιμοποιήθηκαν η [απόφαση Β/24177/667/2000, ενότητα ΙΓ](https://gdme.crete.gov.gr/wp-content/uploads/2019/02/Yp_Apofasi_B_24177_667_2000_FEK_36_B.pdf#page=6) και για τα κοινά γράμματα το [in.gr](https://www.in.gr/2024/10/18/go-fun/perierga/ti-simainoun-ta-grammata-stis-pinakides-kykloforias-ton-aytokiniton) ως δευτερογενής πηγή. Δείτε επίσης τον [αριθμό ΓΕΜΗ](https://www.government.gov.gr/%CF%80%CF%81%CF%89%CF%84%CE%B9%CE%AC-%CF%84%CE%B7%CF%82-%CE%B5%CE%BB%CE%BB%CE%AC%CE%B4%CE%B1%CF%82-%CF%83%CF%84%CE%B7-%CE%B4%CE%B9%CE%B1%CF%83%CF%8D%CE%BD%CE%B4%CE%B5%CF%83%CE%B7-%CF%84%CE%BF%CF%85/) και τις [νομικές μορφές](https://www.businessportal.gr/%CE%B8%CE%AD%CE%BB%CF%89-%CE%BD%CE%B1-%CF%83%CF%85%CF%83%CF%84%CE%AE%CF%83%CF%89-%CE%BC%CE%B9%CE%B1-%CE%BD%CE%AD%CE%B1-%CE%B5%CF%80%CE%B9%CF%87%CE%B5%CE%AF%CF%81%CE%B7%CF%83%CE%B7/).
 
+Για τις αναζητήσεις χρησιμοποιούνται οι προδιαγραφές [ΓΕΜΗ Open Data v1, getCompanyByArGemi](https://opendata-api.businessportal.gr/opendata/docs/) και [VIES checkVat](https://ec.europa.eu/taxation_customs/vies/checkVatService.wsdl).
+
 ## Πληρωμές
 
 Για τα ψηφία ελέγχου χρησιμοποιήθηκαν το [εγχειρίδιο IBAN της Κεντρικής Τράπεζας της Κύπρου](https://www.centralbank.cy/images/media/pdf_el/manual_gr3.pdf#page=13) και οι [οδηγίες της Finance Finland για το RF, Οκτώβριος 2023](https://www.finanssiala.fi/wp-content/uploads/2024/04/structure-of-the-rf-creditor-reference-iso-11649.pdf). Η δημιουργία κειμένου για QR βασίζεται στην ενότητα 2.2 του [EPC069-12 έκδοση 3.1](https://www.europeanpaymentscouncil.eu/sites/default/files/kb/file/2024-03/EPC069-12%20v3.1%20Quick%20Response%20Code%20-%20Guidelines%20to%20Enable%20the%20Data%20Capture%20for%20the%20Initiation%20of%20an%20SCT.pdf#page=5).
-
-Για τις αναζητήσεις χρησιμοποιούνται οι προδιαγραφές [ΓΕΜΗ Open Data v1, getCompanyByArGemi](https://opendata-api.businessportal.gr/opendata/docs/) και [VIES checkVat](https://ec.europa.eu/taxation_customs/vies/checkVatService.wsdl).
 
 ## myDATA
 
@@ -48,4 +48,4 @@
 
 ## Άδειες χρήσης
 
-Το grDK διατίθεται με την LGPL έκδοση 2.1 αποκλειστικά, με ειδική εξαίρεση για σύνδεση και ενσωμάτωση κώδικα. Οι πλήρεις νομικοί όροι βρίσκονται στο [LICENSE](https://github.com/senecovian/greek-dev-kit/blob/main/LICENSE) και στην [εξαίρεση του αγγλικού README](https://github.com/senecovian/greek-dev-kit/blob/main/README.en.md#linking-and-bundling-exception). Ο ανεξάρτητος κώδικας των εφαρμογών μπορεί να παραμένει κλειστός, ενώ η διανομή της ίδιας της βιβλιοθήκης και των τροποποιήσεών της εξακολουθεί να διέπεται από την LGPL. Η εξαίρεση αφορά ειδικά το grDK και δεν αποτελεί ανεξάρτητα ελεγμένη τυποποιημένη εξαίρεση SPDX. Δεν αναδιανέμουμε βάσεις διευθύνσεων ή έγγραφα προδιαγραφών τρίτων. Παραθέτουμε μόνο συνδέσμους προς τις πηγές. Οι άδειες των εξαρτήσεων ισχύουν κανονικά.
+Το Greek Dev Kit διατίθεται με την LGPL έκδοση 2.1 αποκλειστικά, με ειδική εξαίρεση για σύνδεση και ενσωμάτωση κώδικα. Οι πλήρεις νομικοί όροι βρίσκονται στο [LICENSE](https://github.com/senecovian/greek-dev-kit/blob/main/LICENSE) και στην [εξαίρεση του αγγλικού README](https://github.com/senecovian/greek-dev-kit/blob/main/README.en.md#linking-and-bundling-exception). Ο ανεξάρτητος κώδικας των εφαρμογών μπορεί να παραμένει κλειστός, ενώ η διανομή της ίδιας της βιβλιοθήκης και των τροποποιήσεών της εξακολουθεί να διέπεται από την LGPL. Η εξαίρεση αφορά μόνο το Greek Dev Kit. Εκκρεμεί ο νομικός έλεγχος. Δεν αναδιανέμουμε βάσεις διευθύνσεων ή έγγραφα προδιαγραφών τρίτων. Οι άδειες των εξαρτήσεων ισχύουν κανονικά.
