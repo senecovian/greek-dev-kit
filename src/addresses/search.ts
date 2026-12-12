@@ -6,6 +6,14 @@ function keys(value: string): string[] {
   return [...new Set([value, toGreeklish(value), toGreeklish(value, 'informal')].map(normalizeAddress).filter(Boolean))];
 }
 
+function near(a: string, b: string): boolean {
+  if (a.length < 4 || Math.abs(a.length - b.length) > 1 || /\d/.test(a + b)) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1);
+  return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+}
+
 interface Entry {
   record: AddressRecord;
   terms: string[];
@@ -51,7 +59,7 @@ export class InMemoryAddressProvider implements AddressProvider {
     for (const { record, terms } of entries) {
       let score = 0;
       for (const variants of tokens) {
-        const best = Math.max(0, ...variants.flatMap(token => terms.map(term => term === token ? 3 : term.startsWith(token) ? 2 : term.includes(token) ? 1 : 0)));
+        const best = Math.max(0, ...variants.flatMap(token => terms.map(term => term === token ? 3 : term.startsWith(token) ? 2 : term.includes(token) ? 1 : options.fuzzy && term.split(' ').some(word => near(token, word)) ? 0.5 : 0)));
         if (!best) { score = -1; break; }
         score += best;
       }

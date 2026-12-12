@@ -1,4 +1,4 @@
-import { assertYear, parseDate } from './dates';
+import { assertYear, parseDate, shiftDate } from './dates';
 import { getHolidays } from './holidays';
 import type { WorkingDayOptions } from './types';
 
@@ -60,4 +60,29 @@ export function addWorkingDays(start: string, count: number, options: WorkingDay
     if (working(date)) remaining--;
   }
   return date.toISOString().slice(0, 10);
+}
+
+export function getNextWorkingDay(start: string, options?: WorkingDayOptions): string {
+  return addWorkingDays(start, 1, options);
+}
+
+export function getPreviousWorkingDay(start: string, options?: WorkingDayOptions): string {
+  return addWorkingDays(start, -1, options);
+}
+
+export function getLastWorkingDayOfMonth(year: number, month: number, options?: WorkingDayOptions): string | undefined {
+  assertYear(year);
+  if (!Number.isInteger(month) || month < 1 || month > 12) throw new RangeError('Invalid month');
+  const end = new Date(Date.UTC(year, month, 0)).toISOString().slice(0, 10);
+  return getWorkingDays(end.slice(0, 8) + '01', end, options).at(-1);
+}
+
+export function calculateDueDate(start: string, days: number, adjustment: 'none' | 'next' | 'previous' = 'none', options?: WorkingDayOptions): string {
+  assertYear(parseDate(start).getUTCFullYear());
+  if (!Number.isSafeInteger(days) || days < 0) throw new RangeError('Expected nonnegative calendar days');
+  if (!['none', 'next', 'previous'].includes(adjustment)) throw new RangeError('Unknown adjustment');
+  const due = shiftDate(start, days);
+  assertYear(parseDate(due).getUTCFullYear());
+  if (adjustment === 'none' || isWorkingDay(due, options)) return due;
+  return addWorkingDays(due, adjustment === 'next' ? 1 : -1, options);
 }
