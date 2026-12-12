@@ -3,8 +3,9 @@ import { removeAccents } from './remove-accents';
 
 export type GreeklishMode = 'standard' | 'informal';
 
-function preserveCase(source: string, target: string): string {
-  if (source === source.toUpperCase()) return target.toUpperCase();
+function preserveCase(source: string, target: string, next = ''): string {
+  const followedByLowercase = /\p{Ll}/u.test(next);
+  if (!followedByLowercase && source === source.toUpperCase()) return target.toUpperCase();
   if (source[0] !== source[0].toLowerCase()) return target[0].toUpperCase() + target.slice(1);
   return target;
 }
@@ -35,7 +36,7 @@ export function toGreeklish(value: string, mode: GreeklishMode = 'standard'): st
       i++;
     } else {
       const replacement = mode === 'informal' && a === 'χ' ? 'x' : letters[a];
-      result += replacement === undefined ? current : preserveCase(current, replacement);
+      result += replacement === undefined ? current : preserveCase(current, replacement, next);
     }
   }
   return result;
@@ -54,7 +55,7 @@ export function fromGreeklish(value: string): string {
       } else {
         const c = word[i];
         const replacement = reverse[c.toLowerCase()];
-        output += replacement === undefined ? c : preserveCase(c, replacement);
+        output += replacement === undefined ? c : preserveCase(c, replacement, word[i + 1]);
       }
     }
     return output.replace(/σ$/u, 'ς');

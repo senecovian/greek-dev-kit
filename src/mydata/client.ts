@@ -7,7 +7,7 @@ import { checkedDocument, parseXml } from './serializer';
 import type { MyDataDocuments, MyDataEnvironment, MyDataOptions, MyDataQuery, MyDataSubmissionResult, XmlElement, XmlObject } from './types';
 
 function markValue(value: string, allowZero = false): string {
-  if (!/^\d{1,19}$/.test(value) || BigInt(value) > 9223372036854775807n || (!allowZero && BigInt(value) === 0n)) throw new RangeError('Invalid MARK');
+  if (typeof value !== 'string' || !/^\d{1,19}$/.test(value) || BigInt(value) > 9223372036854775807n || (!allowZero && BigInt(value) === 0n)) throw new RangeError('Invalid MARK');
   return value;
 }
 
@@ -98,8 +98,49 @@ export class MyDataClient {
     return this.#documents('RequestTransmittedDocs', query);
   }
 
+  iterateDocs(query: MyDataQuery): AsyncGenerator<MyDataDocuments> {
+    return this.#pages('RequestDocs', { ...query });
+  }
+
+  iterateTransmittedDocs(query: MyDataQuery): AsyncGenerator<MyDataDocuments> {
+    return this.#pages('RequestTransmittedDocs', { ...query });
+  }
+
+  async *#pages(endpoint: 'RequestDocs' | 'RequestTransmittedDocs', query: MyDataQuery): AsyncGenerator<MyDataDocuments> {
+    const seen = new Set<string>();
+    for (;;) {
+      if (query.nextPartitionKey !== undefined) {
+        const key = JSON.stringify([query.nextPartitionKey, query.nextRowKey]);
+        if (seen.has(key)) throw new MyDataError('xml', 'Repeated continuation token');
+        seen.add(key);
+      }
+      const page = await this.#documents(endpoint, query);
+      const token = page.continuationToken;
+      if (token) query = { ...query, ...token };
+      yield page;
+      if (!token) return;
+    }
+  }
+
   async #documents(endpoint: 'RequestDocs' | 'RequestTransmittedDocs', query: MyDataQuery): Promise<MyDataDocuments> {
-    const params = { ...query, mark: markValue(query.mark, true), maxMark: query.maxMark === undefined ? undefined : markValue(query.maxMark, true) };
+    const { nextPartitionKey, nextRowKey } = query;
+    if (nextPartitionKey !== undefined || nextRowKey !== undefined) {
+      if (typeof nextPartitionKey !== 'string' || !nextPartitionKey.trim() ||
+          typeof nextRowKey !== 'string' || !nextRowKey.trim()) {
+        throw new RangeError('Both continuation keys are required');
+      }
+    }
+    const params = {
+      mark: markValue(query.mark, true),
+      maxMark: query.maxMark === undefined ? undefined : markValue(query.maxMark, true),
+      dateFrom: query.dateFrom,
+      dateTo: query.dateTo,
+      entityVatNumber: query.entityVatNumber,
+      receiverVatNumber: query.receiverVatNumber,
+      invType: query.invType,
+      nextPartitionKey,
+      nextRowKey
+    };
     return parseDocuments(await this.#request(endpoint, 'GET', params));
   }
 }

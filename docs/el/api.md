@@ -14,6 +14,7 @@
 | validateGreekIBAN(value) | Ελέγχει αποκλειστικά ελληνικά IBAN (GR). |
 | formatIBAN(value) | Επικυρώνει και επιστρέφει ομάδες τεσσάρων χαρακτήρων. Αν το IBAN δεν είναι έγκυρο, πετάει RangeError. |
 | validatePostalCode(value) | Ελέγχει αν υπάρχουν πέντε ψηφία ASCII με προαιρετικό κενό μετά το τρίτο ψηφίο. |
+| formatPostalCode(value) | Βάζει κενό μετά το τρίτο ψηφίο και διατηρεί τα αρχικά μηδενικά. Αν η μορφή είναι άκυρη, προκύπτει RangeError. |
 
 ## Κείμενο
 
@@ -33,6 +34,8 @@ normalizeGreek('Αθήνα');
 toGreeklish('Καλημέρα', 'informal');
 ```
 
+Η `toGreeklish` μετατρέπει το `Θεσσαλονίκη` σε `Thessaloniki` και το `ΘΕΣΣΑΛΟΝΙΚΗ` σε `THESSALONIKI`.
+
 ## ΦΠΑ και χρηματικά ποσά
 
 Τα ποσά μπορούν να δοθούν ως δεκαδικές τιμές τύπου string ή ως πεπερασμένοι αριθμοί. Για οικονομικά δεδομένα προτιμήστε string. Οι συντελεστές δίνονται ως ποσοστά, π.χ. 24 για 24%. Οι υπολογισμοί γίνονται με BigInt ώστε να αποφεύγονται τα σφάλματα κινητής υποδιαστολής. Πρώτα στρογγυλοποιείται το αρχικό ποσό σε δύο δεκαδικά ψηφία και έπειτα ο ΦΠΑ. Στο ακριβές μισό λεπτό η στρογγυλοποίηση γίνεται προς τα πάνω για θετικά ποσά και προς τα κάτω για αρνητικά. Υποστηρίζονται αρνητικά ποσά για διορθωτικές εγγραφές. Τα αποτελέσματα επιστρέφονται ως string.
@@ -40,18 +43,25 @@ toGreeklish('Καλημέρα', 'informal');
 | Συνάρτηση | Περιγραφή |
 | --- | --- |
 | calculateVAT(net, rate?) | Επιστρέφει { net, vat, gross, rate }, με προεπιλογή 24%. |
+| calculateVATTotals(lines) | Δέχεται γραμμές με net και rate. Στρογγυλοποιεί ανά γραμμή όπως η calculateVAT και επιστρέφει τα αθροίσματα net, vat και gross ως δεκαδικά string. Για κενή λίστα επιστρέφει «0.00» σε κάθε πεδίο. |
 | addVAT(net, rate?) | Επιστρέφει το ποσό με ΦΠΑ ως δεκαδική συμβολοσειρά. |
 | removeVAT(gross, rate?) | Υπολογίζει την καθαρή αξία και τον ΦΠΑ από το συνολικό ποσό. |
 | getVATRates(region?, effectiveDate?) | Επιστρέφει τους καταγεγραμμένους συντελεστές για mainland ή eligible-island, για ημερομηνίες από 2026-01-01 έως 2026-12-11. |
 | formatCurrency(amount, currency?, locale?) | Χρησιμοποιεί Intl.NumberFormat, με προεπιλογές EUR και el-GR. Δέχεται number ή bigint. |
 
 ```ts
-import { calculateVAT, getVATRates, removeVAT } from 'greek-dev-kit/finance';
+import { calculateVAT, calculateVATTotals, getVATRates, removeVAT } from 'greek-dev-kit/finance';
 
 const rates = getVATRates('mainland', '2026-12-11');
 const result = calculateVAT('19.99', rates.standard);
 const reverse = removeVAT(result.gross, rates.standard);
+const totals = calculateVATTotals([
+  { net: '10.00', rate: 24 },
+  { net: '5.00', rate: 13 }
+]);
 ```
+
+Στο παράδειγμα, η `calculateVATTotals` επιστρέφει `{ net: '15.00', vat: '3.05', gross: '18.05' }`.
 
 Η εφαρμογή αποφασίζει αν δικαιούται μειωμένο νησιωτικό συντελεστή. Η βιβλιοθήκη δεν αποφασίζει αν μια συναλλαγή εμπίπτει σε απαλλαγή ή ειδικό καθεστώς, ούτε ορίζει τους κανόνες στρογγυλοποίησης ολόκληρου του παραστατικού.
 
@@ -68,6 +78,7 @@ const reverse = removeVAT(result.gross, rates.standard);
 | isHoliday(date, options?) | True για γνωστή αργία ή εορτή, εξαιρουμένων των εκκρεμών ημερομηνιών. |
 | isWorkingDay(date, options?) | Ελέγχει αν η ημερομηνία είναι εργάσιμη, με βάση τις ρυθμίσεις για τα Σαββατοκύριακα και τις αργίες. |
 | getWorkingDays(start, end, options?) | Επιστρέφει τις εργάσιμες ημερομηνίες στο διάστημα, μαζί με την πρώτη και την τελευταία αν είναι εργάσιμες. |
+| countWorkingDays(start, end, options?) | Μετρά τις ίδιες ημέρες με τη getWorkingDays χωρίς να αποθηκεύει τη λίστα των ημερομηνιών. |
 | addWorkingDays(start, count, options?) | Προσθέτει ή αφαιρεί εργάσιμες ημέρες χωρίς να μετρά την αρχική. Για count = 0 επιστρέφει την αρχική ημερομηνία. |
 
 Από προεπιλογή, το Σάββατο, η Κυριακή, οι υποχρεωτικές αργίες και οι τοπικές αργίες που έχετε προσθέσει δεν θεωρούνται εργάσιμες ημέρες. Οι προαιρετικές αργίες και οι θρησκευτικές εορτές δεν εξαιρούνται αυτόματα. Μπορείτε να αλλάξετε τις κατηγορίες με excludedKinds. Με το labourDayTransfers ορίζετε τις επίσημες μεταφορές της Πρωτομαγιάς ανά έτος. Αν η ημερομηνία μεταφοράς δεν είναι γνωστή, η αργία σημειώνεται ως pending. Για τις τοπικές αργίες χρησιμοποιήστε εγγραφές με date, name και kind.
@@ -104,6 +115,8 @@ function lookup(records: readonly AddressRecord[]) {
 | getPostalCodesByCity(city, provider) | Ταξινομημένοι κώδικες χωρίς διπλότυπα. |
 | getCitiesByPostalCode(code, provider) | Ταξινομημένα ονόματα πόλεων χωρίς διπλότυπα. |
 
+Στο InMemoryAddressProvider, οι αναζητήσεις `00123` και `001 23` αντιστοιχούν στον ίδιο ταχυδρομικό κώδικα. Αν προσθέσετε όνομα πόλης ή οδού, η αναζήτηση περιορίζεται στις εγγραφές με αυτόν τον κώδικα.
+
 Για δικό σας πάροχο, υλοποιήστε search, byPostalCode και byCity. Χρησιμοποιήστε aliases για εναλλακτικές μεταγραφές και ορθογραφίες.
 
 ## myDATA
@@ -128,6 +141,8 @@ const client = new MyDataClient({
 | sendInvoices(document) | POST InvoicesDoc. Επιστρέφει επιμέρους καταστάσεις και allSuccessful. |
 | requestDocs(query) | GET παραληφθέντων εγγράφων μετά από MARK. Επιστρέφει λίστες και προαιρετικά στοιχεία για την επόμενη σελίδα αποτελεσμάτων. |
 | requestTransmittedDocs(query) | GET διαβιβασθέντων εγγράφων μετά από MARK. |
+| iterateDocs(query) | Επιστρέφει τις σελίδες των παραστατικών που έχετε λάβει, μία κάθε φορά. |
+| iterateTransmittedDocs(query) | Επιστρέφει τις σελίδες των παραστατικών που έχετε διαβιβάσει, μία κάθε φορά. |
 | cancelInvoice(mark, entityVatNumber?) | POST ακύρωσης, με MARK ως query parameter. |
 | sendIncomeClassification(document) | POST IncomeClassificationsDoc. |
 | sendExpensesClassification(document) | POST ExpensesClassificationsDoc. |
@@ -135,6 +150,8 @@ const client = new MyDataClient({
 | parseXml(xml) | Μετατρέπει XML σε αντικείμενο με τιμές string και αφαιρεί τα προθέματα XML namespace. |
 | incomeClassificationDocument(children) | Δημιουργεί ρίζα χαρακτηρισμών εσόδων με το αντίστοιχο XML namespace. |
 | expenseClassificationDocument(children) | Δημιουργεί ρίζα χαρακτηρισμών εξόδων με το αντίστοιχο XML namespace. |
+
+Η [ΑΑΔΕ, ERP API 2.0.2, §§ 4.2.6 και 4.2.7](https://www.aade.gr/sites/default/files/2026-09/myDATA%20API%20Documentation%20v2.0.2_official_erp_1.pdf) περιγράφει τη σελιδοποίηση των δύο μεθόδων. Με `for await...of` κάθε επανάληψη ζητά μία σελίδα `MyDataDocuments` με τα αρχικά φίλτρα. Με `break` σταματάτε τη λήψη. Για να συνεχίσετε αργότερα, περάστε και τα δύο κλειδιά του `continuationToken` μαζί με τα ίδια φίλτρα. Αν δώσετε μόνο ένα κλειδί ή κενή τιμή, προκύπτει `RangeError`. Αν η ΑΑΔΕ επιστρέψει ελλιπή ή επαναλαμβανόμενα κλειδιά, η λήψη σταματά με `MyDataError` τύπου `xml`.
 
 Τα MARK δίνονται ως string ώστε να μην προκύπτει απώλεια ακρίβειας σε μεγάλους ακεραίους. Η παράμετρος mark είναι υποχρεωτική (χρησιμοποιήστε '0' για την πρώτη ανάκτηση). Υποστηρίζονται επίσης dateFrom, dateTo, entityVatNumber, receiverVatNumber, invType, maxMark και τα δύο κλειδιά για τη σελιδοποίηση. Για τη μορφή των ημερομηνιών και τη χρήση κάθε φίλτρου, συμβουλευτείτε τις ισχύουσες προδιαγραφές της ΑΑΔΕ.
 
