@@ -2,7 +2,9 @@
 
 [Ελληνικά](CONTRIBUTING.md) | **English**
 
-Use TypeScript strict mode, named exports, minimal dependencies and English source identifiers and bilingual English and Greek documentation. Keep source code free of comments as requested by the project owner. Document public behavior in the API guide. Do not commit identifiers, credentials or customer data.
+Use strict TypeScript, named exports and English identifiers. Keep dependencies to a minimum. Leave comments out of the source and document public behavior in the [English](docs/api.md) and [Greek](docs/el/api.md) API guides.
+
+Keep real identifiers, credentials and customer records out of commits.
 
 By submitting a contribution, you agree to license your contribution under [LGPL 2.1](LICENSE) with the [linking and bundling exception](README.en.md#linking-and-bundling-exception). Only contribute material you have the right to license.
 
@@ -10,7 +12,7 @@ By submitting a contribution, you agree to license your contribution under [LGPL
 
 Download the source from [GitHub](https://github.com/senecovian/greek-dev-kit) as a ZIP or clone it with Git, then open the project directory. Node.js 22.12 or later is required.
 
-Install dependencies from the committed lockfile and run the local checks:
+Install dependencies from the committed lockfile and run the local checks.
 
 ```sh
 npm ci
@@ -24,13 +26,13 @@ Automated testing must begin only after every functional module, package configu
 
 ## Use in another application
 
-After a successful build, create a local package archive:
+After a successful build, create a local package archive.
 
 ```sh
 npm pack
 ```
 
-For version 0.1.0, this creates `greek-dev-kit-0.1.0.tgz`. From your application's directory, install it with:
+For version 0.1.0, this creates `greek-dev-kit-0.1.0.tgz`. From your application's directory, install the archive.
 
 ```sh
 npm install /path/to/greek-dev-kit/greek-dev-kit-0.1.0.tgz
@@ -40,6 +42,6 @@ Replace the example path with the actual archive path.
 
 ## GitHub releases
 
-GitHub is the exclusive distribution channel for grDK. Before a release, resolve outstanding issues, review dependency licenses and vulnerabilities and run the available checks locally. During the final testing phase, also run the automated tests. Inspect package contents using `npm pack --dry-run`.
+GitHub is the exclusive distribution channel for Greek Dev Kit. Before a release, resolve outstanding issues, review dependency licenses and vulnerabilities and run the available checks locally. During the final testing phase, also run the automated tests. Inspect package contents using `npm pack --dry-run`.
 
-Keep `private: true` in package.json. Create a GitHub release manually only with owner approval, including the corresponding source code, LICENSE, the README containing the exception and build instructions. Never use GitHub Actions or other automated CI/CD services.
+Keep `private: true` in `package.json`. Create a GitHub release manually only with owner approval, including the corresponding source code, LICENSE, `README.en.md` with the full exception and build instructions. Never use GitHub Actions or other automated CI/CD services.
