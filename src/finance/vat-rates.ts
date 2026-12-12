@@ -5,8 +5,8 @@ export function getVATRates(region: VATRegion = 'mainland', effectiveDate = '202
   if (!/^\d{4}-\d{2}-\d{2}$/.test(effectiveDate) || !Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== effectiveDate) {
     throw new RangeError('Expected a valid ISO calendar date');
   }
-  if (effectiveDate < '2026-01-01' || effectiveDate > '2026-12-11') {
-    throw new RangeError('VAT snapshot covers 2026-01-01 through 2026-12-11 only');
+  if (effectiveDate < '2026-01-01' || effectiveDate > '2026-12-12') {
+    throw new RangeError('VAT snapshot covers 2026-01-01 through 2026-12-12 only');
   }
   if (region === 'eligible-island') {
     return { standard: 17, reduced: 9, superReduced: 4, specialReduced: 3, region, effectiveFrom: '2026-01-01' };

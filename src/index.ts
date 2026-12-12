@@ -3,3 +3,7 @@ export * from './text';
 export * from './finance';
 export * from './calendar';
 export * from './addresses';
+export * from './banking';
+export * from './business';
+export * from './privacy';
+export * from './interchange';

@@ -7,6 +7,7 @@ export interface AddressRecord {
 }
 export interface AddressQueryOptions {
   limit?: number;
+  fuzzy?: boolean;
 }
 export interface AddressProvider {
   search(query: string, options?: AddressQueryOptions): readonly AddressRecord[];

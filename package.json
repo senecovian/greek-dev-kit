@@ -112,6 +112,58 @@
         "default": "./dist/addresses.cjs"
       }
     },
+    "./banking": {
+      "import": {
+        "types": "./dist/banking.d.mts",
+        "default": "./dist/banking.mjs"
+      },
+      "require": {
+        "types": "./dist/banking.d.cts",
+        "default": "./dist/banking.cjs"
+      }
+    },
+    "./business": {
+      "import": {
+        "types": "./dist/business.d.mts",
+        "default": "./dist/business.mjs"
+      },
+      "require": {
+        "types": "./dist/business.d.cts",
+        "default": "./dist/business.cjs"
+      }
+    },
+    "./privacy": {
+      "import": {
+        "types": "./dist/privacy.d.mts",
+        "default": "./dist/privacy.mjs"
+      },
+      "require": {
+        "types": "./dist/privacy.d.cts",
+        "default": "./dist/privacy.cjs"
+      }
+    },
+    "./interchange": {
+      "import": {
+        "types": "./dist/interchange.d.mts",
+        "default": "./dist/interchange.mjs"
+      },
+      "require": {
+        "types": "./dist/interchange.d.cts",
+        "default": "./dist/interchange.cjs"
+      }
+    },
+    "./registries": {
+      "node": {
+        "import": {
+          "types": "./dist/registries.d.mts",
+          "default": "./dist/registries.mjs"
+        },
+        "require": {
+          "types": "./dist/registries.d.cts",
+          "default": "./dist/registries.cjs"
+        }
+      }
+    },
     "./mydata": {
       "node": {
         "import": {

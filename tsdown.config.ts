@@ -8,6 +8,11 @@ export default defineConfig({
     finance: 'src/finance/index.ts',
     calendar: 'src/calendar/index.ts',
     addresses: 'src/addresses/index.ts',
+    banking: 'src/banking/index.ts',
+    business: 'src/business/index.ts',
+    privacy: 'src/privacy/index.ts',
+    interchange: 'src/interchange/index.ts',
+    registries: 'src/registries/index.ts',
     mydata: 'src/mydata/index.ts'
   },
   format: ['esm', 'cjs'],

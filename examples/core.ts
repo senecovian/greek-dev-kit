@@ -1,7 +1,14 @@
-import { calculateVAT, getOrthodoxEaster, normalizeGreek } from '../src';
+import { calculateVATByRate, calculateVATTotals, formatCurrency, getHolidays, normalizeGreek } from '../src';
+
+const lines = [
+  { net: '10.00', rate: 24 },
+  { net: '5.00', rate: 13 },
+  { net: '2.50', rate: '24.00' }
+];
 
 export const example = {
-  vat: calculateVAT('100.00', 24),
-  easter: getOrthodoxEaster(2026),
+  vat: calculateVATByRate(lines),
+  total: formatCurrency(calculateVATTotals(lines).gross),
+  holidays: getHolidays(2026, { language: 'el' }),
   city: normalizeGreek('Θεσσαλονίκη')
 };

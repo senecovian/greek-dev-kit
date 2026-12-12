@@ -3,8 +3,22 @@ import { toGreeklish } from '../text';
 import type { AddressProvider, AddressRecord, AddressQueryOptions } from './types';
 
 function keys(value: string): string[] {
-  const normalized = normalizeAddress(value);
-  return [...new Set([normalized, toGreeklish(normalized), toGreeklish(normalized, 'informal')])];
+  return [...new Set([value, toGreeklish(value), toGreeklish(value, 'informal')].map(normalizeAddress).filter(Boolean))];
+}
+
+function near(a: string, b: string): boolean {
+  if (a.length < 4 || Math.abs(a.length - b.length) > 1 || /\d/.test(a + b)) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1);
+  return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+}
+
+function termScore(term: string, token: string, fuzzy = false): number {
+  if (term === token) return 3;
+  if (term.startsWith(token)) return 2;
+  if (term.includes(token)) return 1;
+  return fuzzy && term.split(' ').some(word => near(token, word)) ? 0.5 : 0;
 }
 
 interface Entry {
@@ -29,7 +43,7 @@ export class InMemoryAddressProvider implements AddressProvider {
       const record = Object.freeze({ ...input, postalCode: normalizePostalCode(input.postalCode), city: input.city.trim(), aliases: input.aliases ? Object.freeze([...input.aliases]) : undefined });
       for (const key of keys(record.city)) append(this.#cities, key, record);
       const parts = [record.city, record.street ?? '', record.region ?? '', record.postalCode, ...(record.aliases ?? [])];
-      const terms = [...new Set(parts.flatMap(keys).filter(Boolean))];
+      const terms = [...new Set(parts.flatMap(keys))];
       const entry = { record, terms };
       append(this.#postal, record.postalCode, entry);
       this.#entries.push(entry);
@@ -39,19 +53,23 @@ export class InMemoryAddressProvider implements AddressProvider {
   search(query: string, options: AddressQueryOptions = {}): readonly AddressRecord[] {
     const limit = options.limit ?? 20;
     if (!Number.isSafeInteger(limit) || limit < 0) throw new RangeError('Invalid result limit');
-    const normalized = normalizeAddress(query);
-    if (!normalized || limit === 0) return [];
-    const compact = normalized.replace(/(^| )(\d{3}) (\d{2})(?= |$)/g, '$1$2$3');
+    const spaced = query.replace(/[\s,.;:]+/gu, ' ').trim();
+    if (!spaced || limit === 0) return [];
+    const compact = spaced.replace(/(^| )(\d{3}) (\d{2})(?= |$)/g, '$1$2$3');
     const words = compact.split(' ');
     const code = words.find(word => /^\d{5}$/.test(word));
     const entries = code ? this.#postal.get(code) ?? [] : this.#entries;
     const tokens = words.filter(word => word !== code).map(keys);
+    if (tokens.some(group => !group.length)) return [];
     if (!tokens.length) return entries.slice(0, limit).map(entry => entry.record);
     const matches: { record: AddressRecord; score: number }[] = [];
     for (const { record, terms } of entries) {
       let score = 0;
       for (const variants of tokens) {
-        const best = Math.max(0, ...variants.flatMap(token => terms.map(term => term === token ? 3 : term.startsWith(token) ? 2 : term.includes(token) ? 1 : 0)));
+        let best = 0;
+        for (const token of variants) {
+          for (const term of terms) best = Math.max(best, termScore(term, token, options.fuzzy));
+        }
         if (!best) { score = -1; break; }
         score += best;
       }

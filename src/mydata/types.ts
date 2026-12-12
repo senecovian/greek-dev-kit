@@ -3,6 +3,7 @@ export interface MyDataOptions {
   userId: string;
   subscriptionKey: string;
   environment?: MyDataEnvironment;
+  signal?: AbortSignal;
   timeoutMs?: number;
   maxResponseBytes?: number;
   fetch?: typeof globalThis.fetch;
@@ -38,6 +39,7 @@ export interface MyDataSubmission {
   invoiceMark?: string;
   classificationMark?: string;
   cancellationMark?: string;
+  paymentMethodMark?: string;
   authenticationCode?: string;
   qrUrl?: string;
   errors: MyDataBusinessError[];
@@ -59,3 +61,24 @@ export interface MyDataDocuments {
   paymentMethods: XmlObject[];
   document: XmlObject;
 }
+
+export interface MyDataReportQuery {
+  dateFrom: string;
+  dateTo: string;
+  entityVatNumber?: string;
+  nextPartitionKey?: string;
+  nextRowKey?: string;
+}
+
+export interface MyDataBookQuery extends MyDataReportQuery {
+  counterVatNumber?: string;
+  invType?: string;
+}
+
+export interface MyDataTaxQuery extends MyDataReportQuery {
+  groupedPerDay?: boolean;
+}
+
+export type DeliveryNoteQuery =
+  | { mark: string; issuerVatNumber?: string; qrUrl?: never }
+  | { qrUrl: string; mark?: never; issuerVatNumber?: never };

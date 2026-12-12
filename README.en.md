@@ -36,7 +36,7 @@ normalizeGreek('Θεσσαλονίκη');
 getOrthodoxEaster(2026);
 ```
 
-Individual entry points: `greek-dev-kit/validators`, `/text`, `/finance`, `/calendar`, `/addresses` and `/mydata` (Node.js only).
+Individual entry points: `greek-dev-kit/validators`, `/text`, `/finance`, `/calendar`, `/addresses`, `/banking`, `/business`, `/privacy`, `/interchange`, `/registries` and `/mydata` (Node.js only).
 
 ## Documentation
 

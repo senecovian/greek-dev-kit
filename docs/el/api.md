@@ -9,12 +9,20 @@
 | Συνάρτηση | Περιγραφή |
 | --- | --- |
 | validateAFM(value) | Επιστρέφει boolean. Δέχεται εννιαψήφιο ΑΦΜ, προαιρετικά με πρόθεμα EL. |
+| normalizeAFM(value) | Ελέγχει τον ΑΦΜ και επιστρέφει τα εννέα ψηφία χωρίς το πρόθεμα EL. Για άκυρο ΑΦΜ προκύπτει RangeError. |
 | validateAMKA(value) | Ελέγχει τα 11 ψηφία, την εγκυρότητα της ημερομηνίας DDMMYY και το ψηφίο ελέγχου με τον αλγόριθμο Luhn. |
 | validateIBAN(value) | Ελέγχει τη μορφή BBAN της χώρας και το ψηφίο ελέγχου με MOD97-10. |
 | validateGreekIBAN(value) | Ελέγχει αποκλειστικά ελληνικά IBAN (GR). |
-| formatIBAN(value) | Επικυρώνει και επιστρέφει ομάδες τεσσάρων χαρακτήρων. Αν το IBAN δεν είναι έγκυρο, πετάει RangeError. |
+| normalizeIBAN(value) | Αφαιρεί τα κενά, μετατρέπει τα λατινικά γράμματα σε κεφαλαία και ελέγχει το IBAN. Για άκυρο IBAN προκύπτει RangeError. |
+| formatIBAN(value) | Επιστρέφει το IBAN σε ομάδες τεσσάρων χαρακτήρων. Για άκυρο IBAN προκύπτει RangeError. |
 | validatePostalCode(value) | Ελέγχει αν υπάρχουν πέντε ψηφία ASCII με προαιρετικό κενό μετά το τρίτο ψηφίο. |
 | formatPostalCode(value) | Βάζει κενό μετά το τρίτο ψηφίο και διατηρεί τα αρχικά μηδενικά. Αν η μορφή είναι άκυρη, προκύπτει RangeError. |
+
+### Τηλέφωνα και αριθμοί εγγράφων
+
+Η `getGreekPhoneType(value)` αναγνωρίζει δεκαψήφιους αριθμούς σταθερής (2) και κινητής τηλεφωνίας (685 έως 689, 690, 691, 693 έως 695 και 697 έως 699), προσωπικούς αριθμούς (70), αριθμούς ατελούς κλήσης (800) και μεριζόμενου κόστους (801). Για άλλες σειρές επιστρέφει `undefined`. Η `validateGreekPhone` δέχεται αυτές τις σειρές, προαιρετικά με πρόθεμα +30 ή 0030 και μονά κενά ή παύλες ανάμεσα στα ψηφία. Η `normalizeGreekPhone` επιστρέφει +30 και δέκα ψηφία. Η `formatGreekPhone` χωρίζει τα ψηφία σε ομάδες των 3, 3 και 4. Για μη υποστηριζόμενο αριθμό προκύπτει `RangeError`.
+
+Η `validateGreekPassport` ελέγχει δύο κεφαλαία λατινικά γράμματα και επτά ψηφία. Η `validateGreekLicensePlate` δέχεται τρία κεφαλαία γράμματα κοινά στα δύο αλφάβητα, όλα ελληνικά ή όλα λατινικά, προαιρετική παύλα και αριθμό από 1000 έως 9999. Δεν ελέγχει ειδικές πινακίδες ή περιοχές έκδοσης. Η `validateGEMI` ελέγχει δώδεκα ψηφία. Η `formatGEMI` προσθέτει το ELGEMI ή επιστρέφει σφάλμα `RangeError`.
 
 ## Κείμενο
 
@@ -36,34 +44,63 @@ toGreeklish('Καλημέρα', 'informal');
 
 Η `toGreeklish` μετατρέπει το `Θεσσαλονίκη` σε `Thessaloniki` και το `ΘΕΣΣΑΛΟΝΙΚΗ` σε `THESSALONIKI`.
 
+Στη λειτουργία `standard`, το `μπ` γίνεται `b` στην αρχή και στο τέλος της λέξης και `mp` στη μέση. Για παράδειγμα, το `κλαμπ` γίνεται `klab`. Στα `αυ`, `ευ`, `ηυ` και `ου`, αν τονίζεται το πρώτο φωνήεν ή το δεύτερο έχει διαλυτικά, τα γράμματα μεταγράφονται χωριστά. Η `toGreeklish` διατηρεί το υπόλοιπο κείμενο στην αρχική του μορφή Unicode.
+
+### Γραφή και αναζήτηση
+
+- Οι `toGreekUpperCase`, `toGreekLowerCase` και `toGreekTitleCase` αλλάζουν μόνο τα ελληνικά γράμματα. Η `getGreekInitials` κρατά το αρχικό κάθε λέξης.
+- Οι `compareGreek(a, b, options?)` και `sortGreek(values, options?)` χρησιμοποιούν την ελληνική αλφαβητική σειρά. Η δεύτερη επιστρέφει νέο πίνακα. Η `equalsGreek` αγνοεί από προεπιλογή τους τόνους και τη διάκριση πεζών και κεφαλαίων. Οι επιλογές είναι sensitivity, numeric και ignorePunctuation.
+- Η `sanitizeGreekText` ενοποιεί τα κενά και τα εισαγωγικά. Η `detectMixedAlphabet` επιστρέφει λέξεις που περιέχουν ελληνικά και λατινικά γράμματα. Η `slugifyGreek` παράγει πεζό κείμενο ASCII για URL.
+- Η `convertKeyboardLayout('kalhm;era')` επιστρέφει `καλημέρα`. Για την αντίστροφη μετατροπή δώστε `'en'` ως δεύτερο όρισμα. Υποστηρίζονται τα γράμματα, ο τόνος και τα διαλυτικά του ελληνικού πληκτρολογίου QWERTY. Η αντιστοίχιση των σημείων στίξης δεν είναι πάντα μονοσήμαντη.
+- Η `numberToGreekWords(value, gender?)` γράφει ολογράφως ακεραίους έως 12 ψηφίων. Δέχεται `neuter` (προεπιλογή), `masculine` ή `feminine`. Η `formatGreekOrdinal(1, 'feminine')` επιστρέφει `1η`. Στα τακτικά αριθμητικά προεπιλογή είναι το αρσενικό.
+
 ## ΦΠΑ και χρηματικά ποσά
 
 Τα ποσά μπορούν να δοθούν ως δεκαδικές τιμές τύπου string ή ως πεπερασμένοι αριθμοί. Για οικονομικά δεδομένα προτιμήστε string. Οι συντελεστές δίνονται ως ποσοστά, π.χ. 24 για 24%. Οι υπολογισμοί γίνονται με BigInt ώστε να αποφεύγονται τα σφάλματα κινητής υποδιαστολής. Πρώτα στρογγυλοποιείται το αρχικό ποσό σε δύο δεκαδικά ψηφία και έπειτα ο ΦΠΑ. Στο ακριβές μισό λεπτό η στρογγυλοποίηση γίνεται προς τα πάνω για θετικά ποσά και προς τα κάτω για αρνητικά. Υποστηρίζονται αρνητικά ποσά για διορθωτικές εγγραφές. Τα αποτελέσματα επιστρέφονται ως string.
+
+Οι συναρτήσεις υπολογισμού ΦΠΑ δέχονται έως 100 ψηφία ανά τιμή, με τελεία ως υποδιαστολή. Η εκθετική γραφή, οι μη έγκυρες τιμές και οι αρνητικοί συντελεστές προκαλούν `RangeError`.
 
 | Συνάρτηση | Περιγραφή |
 | --- | --- |
 | calculateVAT(net, rate?) | Επιστρέφει { net, vat, gross, rate }, με προεπιλογή 24%. |
 | calculateVATTotals(lines) | Δέχεται γραμμές με net και rate. Στρογγυλοποιεί ανά γραμμή όπως η calculateVAT και επιστρέφει τα αθροίσματα net, vat και gross ως δεκαδικά string. Για κενή λίστα επιστρέφει «0.00» σε κάθε πεδίο. |
+| calculateVATByRate(lines) | Επιστρέφει έναν πίνακα VATBreakdown με τα σύνολα ανά συντελεστή, με τη σειρά που εμφανίζονται οι συντελεστές. Οι τιμές 24 και "24.00" ανήκουν στην ίδια ομάδα με rate "24". Για κενή είσοδο επιστρέφει []. |
 | addVAT(net, rate?) | Επιστρέφει το ποσό με ΦΠΑ ως δεκαδική συμβολοσειρά. |
 | removeVAT(gross, rate?) | Υπολογίζει την καθαρή αξία και τον ΦΠΑ από το συνολικό ποσό. |
-| getVATRates(region?, effectiveDate?) | Επιστρέφει τους καταγεγραμμένους συντελεστές για mainland ή eligible-island, για ημερομηνίες από 2026-01-01 έως 2026-12-11. |
-| formatCurrency(amount, currency?, locale?) | Χρησιμοποιεί Intl.NumberFormat, με προεπιλογές EUR και el-GR. Δέχεται number ή bigint. |
+| getVATRates(region?, effectiveDate?) | Επιστρέφει τους καταγεγραμμένους συντελεστές για mainland ή eligible-island, για ημερομηνίες από 2026-01-01 έως 2026-12-12. |
+| formatCurrency(amount, currency?, locale?) | Δέχεται number, bigint ή δεκαδικό string. Η Intl.NumberFormat μορφοποιεί το ποσό με βάση το νόμισμα και τη γλώσσα. Προεπιλογές EUR και el-GR. |
 
 ```ts
-import { calculateVAT, calculateVATTotals, getVATRates, removeVAT } from 'greek-dev-kit/finance';
+import { calculateVAT, calculateVATByRate, calculateVATTotals, formatCurrency, getVATRates, removeVAT } from 'greek-dev-kit/finance';
 
-const rates = getVATRates('mainland', '2026-12-11');
+const rates = getVATRates('mainland', '2026-12-12');
 const result = calculateVAT('19.99', rates.standard);
 const reverse = removeVAT(result.gross, rates.standard);
-const totals = calculateVATTotals([
+const lines = [
   { net: '10.00', rate: 24 },
   { net: '5.00', rate: 13 }
-]);
+];
+const totals = calculateVATTotals(lines);
+const byRate = calculateVATByRate(lines);
+const payable = formatCurrency(totals.gross);
 ```
 
 Στο παράδειγμα, η `calculateVATTotals` επιστρέφει `{ net: '15.00', vat: '3.05', gross: '18.05' }`.
 
-Η εφαρμογή αποφασίζει αν δικαιούται μειωμένο νησιωτικό συντελεστή. Η βιβλιοθήκη δεν αποφασίζει αν μια συναλλαγή εμπίπτει σε απαλλαγή ή ειδικό καθεστώς, ούτε ορίζει τους κανόνες στρογγυλοποίησης ολόκληρου του παραστατικού.
+Η `calculateVATByRate` αθροίζει τα ήδη στρογγυλοποιημένα ποσά κάθε γραμμής. Για να διατηρήσετε την ακρίβεια, περάστε το `gross` απευθείας στη `formatCurrency` σε περιβάλλον με υποστήριξη δεκαδικών string στην `Intl.NumberFormat` (ECMA-402).
+
+Η εφαρμογή ελέγχει αν η συναλλαγή υπάγεται σε μειωμένο νησιωτικό συντελεστή, απαλλαγή ή ειδικό καθεστώς και ορίζει τους κανόνες στρογγυλοποίησης για το σύνολο του παραστατικού.
+
+### Ποσά και παραστατικά
+
+Η `parseGreekNumber('1.234,56')` επιστρέφει `'1234.56'`. Η `parseCurrency` δέχεται επιπλέον EUR ή € πριν ή μετά το ποσό. Η `formatGreekNumber(value, places?)` διαχωρίζει τις χιλιάδες και διατηρεί τα δεκαδικά ψηφία αν δεν ορίσετε ακρίβεια. Η `amountToGreekWords` γράφει ολογράφως ευρώ και λεπτά για ποσά με απόλυτη τιμή κάτω από ένα τρισεκατομμύριο ευρώ.
+
+Η `toMinorUnits` επιστρέφει bigint και η `fromMinorUnits` δεκαδικό string. Η προεπιλογή είναι δύο δεκαδικά ψηφία. Η `roundAmount(value, places, mode)` δέχεται 0 έως 100 δεκαδικά ψηφία και επιλογές `half-away` (προεπιλογή), `half-even` και `truncate`.
+
+- Η `calculateDiscount(price, value, kind?)` επιστρέφει original, discount και total για έκπτωση σε ποσοστό ή ποσό (`percent` ή `fixed`). Η `calculateMarkup(cost, rate)` επιστρέφει την τιμή πώλησης. Η `calculateMargin(cost, price)` εκφράζει το κέρδος ως ποσοστό της θετικής τιμής πώλησης.
+- Η `calculateWithholdingTax(base, rate)` χρησιμοποιεί τον συντελεστή που δίνετε. Η βάση στρογγυλοποιείται σε λεπτά πριν εφαρμοστεί το ποσοστό. Η `calculatePricePerUnit(amount, quantity, places?)` διαιρεί με θετική ποσότητα και στρογγυλοποιεί μόνο το αποτέλεσμα.
+- Η `calculateInvoiceTotals(lines, deductions?)` αφαιρεί την προαιρετική έκπτωση `discount: { kind, value }` πριν υπολογίσει τον ΦΠΑ κάθε γραμμής. Επιστρέφει net, vat, gross, discount, deductions και payable. Οι κρατήσεις αφαιρούνται μετά τον ΦΠΑ.
+- Η `allocateAmount(amount, weights)` κατανέμει τα λεπτά με μη αρνητικά βάρη bigint. Τα επιπλέον λεπτά δίνονται κατά φθίνουσα σειρά υπολοίπου και σε ισοβαθμία με τη σειρά εισόδου. Η `splitInstallments('100.00', 3)` επιστρέφει `['33.34', '33.33', '33.33']`. Το όριο είναι 100000 δόσεις.
 
 ## Ημερολόγιο
 
@@ -72,14 +109,16 @@ const totals = calculateVATTotals([
 | Συνάρτηση | Περιγραφή |
 | --- | --- |
 | getOrthodoxEaster(year) | Γρηγοριανή ημερομηνία ως συμβολοσειρά. |
-| getFixedHolidays(year) | Σταθερές εθνικές αργίες, εκτός Πρωτομαγιάς. |
-| getMovableHolidays(year) | Αργίες και εορτές που σχετίζονται με το Πάσχα. |
+| getFixedHolidays(year, language?) | Σταθερές εθνικές αργίες, εκτός Πρωτομαγιάς. |
+| getMovableHolidays(year, language?) | Αργίες και εορτές που σχετίζονται με το Πάσχα. |
 | getHolidays(year, options?) | Λίστα αργιών σε χρονολογική σειρά, μαζί με την Πρωτομαγιά και τυχόν τοπικές αργίες που έχετε ορίσει. |
 | isHoliday(date, options?) | True για γνωστή αργία ή εορτή, εξαιρουμένων των εκκρεμών ημερομηνιών. |
 | isWorkingDay(date, options?) | Ελέγχει αν η ημερομηνία είναι εργάσιμη, με βάση τις ρυθμίσεις για τα Σαββατοκύριακα και τις αργίες. |
 | getWorkingDays(start, end, options?) | Επιστρέφει τις εργάσιμες ημερομηνίες στο διάστημα, μαζί με την πρώτη και την τελευταία αν είναι εργάσιμες. |
 | countWorkingDays(start, end, options?) | Μετρά τις ίδιες ημέρες με τη getWorkingDays χωρίς να αποθηκεύει τη λίστα των ημερομηνιών. |
 | addWorkingDays(start, count, options?) | Προσθέτει ή αφαιρεί εργάσιμες ημέρες χωρίς να μετρά την αρχική. Για count = 0 επιστρέφει την αρχική ημερομηνία. |
+
+Οι συναρτήσεις ημερολογίου δέχονται έτη από το 1900 έως και το 9998. Εκτός αυτών των ορίων προκύπτει `RangeError`, ακόμη και για `addWorkingDays` με μηδενικό πλήθος ημερών. Για ελληνικά ονόματα αργιών καλέστε `getHolidays(2026, { language: 'el' })`, `getFixedHolidays(2026, 'el')` ή `getMovableHolidays(2026, 'el')`. Η προεπιλογή είναι `en`. Τα ονόματα των τοπικών αργιών παραμένουν όπως τα δώσατε.
 
 Από προεπιλογή, το Σάββατο, η Κυριακή, οι υποχρεωτικές αργίες και οι τοπικές αργίες που έχετε προσθέσει δεν θεωρούνται εργάσιμες ημέρες. Οι προαιρετικές αργίες και οι θρησκευτικές εορτές δεν εξαιρούνται αυτόματα. Μπορείτε να αλλάξετε τις κατηγορίες με excludedKinds. Με το labourDayTransfers ορίζετε τις επίσημες μεταφορές της Πρωτομαγιάς ανά έτος. Αν η ημερομηνία μεταφοράς δεν είναι γνωστή, η αργία σημειώνεται ως pending. Για τις τοπικές αργίες χρησιμοποιήστε εγγραφές με date, name και kind.
 
@@ -90,6 +129,14 @@ getWorkingDays('2026-04-10', '2026-04-15', {
   excludedKinds: ['mandatory', 'optional', 'religious', 'regional']
 });
 ```
+
+### Ημερομηνίες και προθεσμίες
+
+Η `parseGreekDate` δέχεται ημέρα, μήνα και τετραψήφιο έτος με κάθετο, τελεία ή παύλα. Η `formatGreekDate(iso, true)` εμφανίζει και την ημέρα της εβδομάδας. Η `formatGreekDateTime` δέχεται Date ή χιλιοστά του δευτερολέπτου από την αρχή του Unix και εμφανίζει ώρα Ελλάδας. Η `getGreekMonthName(1, 'genitive')` επιστρέφει Ιανουαρίου. Προεπιλογή είναι η ονομαστική. Η `getGreekWeekdayName(day, style?)` μετρά από την Κυριακή (0) και δέχεται long ή short.
+
+Η `getHolidaysBetween(start, end, options?)` περιλαμβάνει τα δύο άκρα και τις εκκρεμείς αργίες. Οι `getNextHoliday`, `getNextWorkingDay` και `getPreviousWorkingDay` εξαιρούν την αρχική ημερομηνία. Η πρώτη παραλείπει τις εκκρεμείς αργίες. Η `getLastWorkingDayOfMonth(year, month, options?)` επιστρέφει undefined αν δεν υπάρχει εργάσιμη ημέρα. Η `calculateDueDate(start, days, adjustment?, options?)` προσθέτει ημερολογιακές ημέρες. Αν η προθεσμία λήγει σε μη εργάσιμη ημέρα, μπορείτε να την αφήσετε ως έχει ή να τη μεταφέρετε στην επόμενη ή προηγούμενη εργάσιμη (`none`, `next`, `previous`). Η `getTaxQuarter` επιστρέφει έτος, ημερολογιακό τρίμηνο και ημερομηνίες έναρξης και λήξης.
+
+Δώστε εγγραφές με `date` και `name` στις `getBankHolidays(year, records)` και `getNameDays(date, records)`. Επιστρέφουν αντίστοιχα ταξινομημένες αργίες και ονόματα χωρίς διπλότυπα.
 
 ## Διευθύνσεις
 
@@ -112,23 +159,52 @@ function lookup(records: readonly AddressRecord[]) {
 | autocompleteAddress(query, provider, options?) | Αναζήτηση όρων με κατάταξη αποτελεσμάτων. Το InMemoryAddressProvider επιστρέφει έως 20 αποτελέσματα από προεπιλογή. |
 | normalizeAddress(value) | Παράγει κανονικοποιημένη συμβολοσειρά αναζήτησης, όχι επίσημη ταχυδρομική διεύθυνση. |
 | normalizePostalCode(value) | Επιστρέφει πέντε συνεχόμενα ψηφία ή πετάει σφάλμα. |
-| getPostalCodesByCity(city, provider) | Ταξινομημένοι κώδικες χωρίς διπλότυπα. |
+| getPostalCodesByCity(city, provider) | Επιστρέφει ταξινομημένους πενταψήφιους κώδικες χωρίς κενά ή διπλότυπα. Άκυρος κώδικας από τον πάροχο προκαλεί RangeError. |
 | getCitiesByPostalCode(code, provider) | Ταξινομημένα ονόματα πόλεων χωρίς διπλότυπα. |
 
 Στο InMemoryAddressProvider, οι αναζητήσεις `00123` και `001 23` αντιστοιχούν στον ίδιο ταχυδρομικό κώδικα. Αν προσθέσετε όνομα πόλης ή οδού, η αναζήτηση περιορίζεται στις εγγραφές με αυτόν τον κώδικα.
 
 Για δικό σας πάροχο, υλοποιήστε search, byPostalCode και byCity. Χρησιμοποιήστε aliases για εναλλακτικές μεταγραφές και ορθογραφίες.
 
+Με `fuzzy: true` ο πάροχος στη μνήμη επιτρέπει μία εισαγωγή, διαγραφή ή αντικατάσταση χαρακτήρα σε λέξεις τουλάχιστον τεσσάρων χαρακτήρων χωρίς ψηφία. Οι `parseAddress` και `formatAddress` υποστηρίζουν μία γραμμή όπως `Οδός Δείγματος 12Α, 001 23 Πόλη`. Η `normalizeStreet` αναπτύσσει τις συντομογραφίες Οδ., Λ. και Λεωφ. για αναζήτηση. Η `equalsAddress` συγκρίνει τα τέσσερα πεδία μετά την κανονικοποίηση. Η `searchSettlements(query, records)` αναζητά οικισμούς στα δεδομένα σας με κριτήρια name, municipality, regionalUnit, region, island ή areaCode.
+
+## Τραπεζικές συναλλαγές
+
+Στο `greek-dev-kit/banking` οι `parseGreekIBAN` και `createGreekIBAN` χρησιμοποιούν string για τον κωδικό τράπεζας (bankCode, 3 ψηφία), τον κωδικό καταστήματος (branchCode, 4 ψηφία) και τον λογαριασμό (accountNumber, 16 αλφαριθμητικοί χαρακτήρες). Η `getBankByIBAN(iban, banks)` αναζητά στα δεδομένα σας την τράπεζα με την επωνυμία και το BIC της. Αν δεν υπάρχει εγγραφή επιστρέφει undefined, ενώ αν υπάρχουν πολλές προκύπτει RangeError.
+
+Η `generateRFPaymentCode` δέχεται 1 έως 21 λατινικά γράμματα ASCII ή ψηφία. Οι `validateRFPaymentCode`, `normalizeRFPaymentCode` και `formatRFPaymentCode` ελέγχουν τον πλήρη κωδικό, αφαιρούν τα κενά ή τον χωρίζουν σε ομάδες. Η `matchesPayment` συγκρίνει ποσά και έγκυρους κωδικούς RF. Η `validatePaymentAmount` δέχεται θετικά ποσά σε ευρώ έως 999999999.99 με το πολύ δύο δεκαδικά ψηφία. Η `createEPCPayload` δέχεται beneficiary, ελληνικό iban, amount, προαιρετικό bic και ένα από τα reference ή message. Επιστρέφει κείμενο UTF-8 έως 331 bytes για κωδικό QR. Δεν εκτελεί πληρωμή.
+
+## Επιχειρήσεις και προσωπικά δεδομένα
+
+Το `greek-dev-kit/business` παρέχει τις `getLegalForm`, `normalizeCompanyName` και `equalsCompanyName` για επωνυμίες που λήγουν σε ΑΕ, ΟΕ, ΕΕ, ΕΠΕ ή ΙΚΕ. Η `formatGreekVATNumber` προσθέτει EL σε έγκυρο ΑΦΜ. Οι `lookupKAD`, `validateKAD` και `lookupDOY` αναζητούν τον ακριβή κωδικό σε εγγραφές που δίνετε με πεδία code και description.
+
+Το `greek-dev-kit/privacy` παρέχει τις `maskPhone`, `maskEmail`, `maskAFM`, `maskAMKA`, `maskIBAN` και `maskIdentityCard`. Η τελευταία αποκρύπτει μέρος ενός αλφαριθμητικού χωρίς να ελέγχει τη μορφή ή την έκδοση της ταυτότητας. Η `detectSensitiveFields` επιστρέφει τις κατηγορίες πιθανών ευρημάτων. Η `redactGreekIdentifiers` αντικαθιστά μοτίβα email, ελληνικού IBAN, τηλεφώνου, ΑΜΚΑ και ΑΦΜ με ετικέτες. Ελέγξτε το αποτέλεσμα πριν το κοινοποιήσετε, καθώς ενδέχεται να υπάρχουν παραλείψεις ή λανθασμένες αντιστοιχίσεις.
+
+## Ανταλλαγή αρχείων
+
+Το `greek-dev-kit/interchange` υποστηρίζει `utf-8`, `windows-1253` και `iso-8859-7` μέσω TextDecoder. Χρησιμοποιήστε τις `decodeGreekText(bytes, encoding)`, `encodeGreekText(text, encoding, bom?)` και `convertGreekEncoding(bytes, from, to)`. Αν ένας χαρακτήρας δεν μπορεί να κωδικοποιηθεί, προκύπτει σφάλμα.
+
+Οι `parseGreekCSV` και `formatGreekCSV` χρησιμοποιούν από προεπιλογή το ελληνικό ερωτηματικό ως διαχωριστικό και δέχονται άλλο χαρακτήρα ως δεύτερο όρισμα. Η εξαγωγή προσθέτει απόστροφο πριν από πιθανούς τύπους, ακόμη και σε αρνητικούς αριθμούς. Δώστε false ως τρίτο όρισμα μόνο για έμπιστα δεδομένα. Η `normalizeColumnName` παράγει κλειδιά με πεζά γράμματα, η `sanitizeFilename` αντικαθιστά δεσμευμένους χαρακτήρες και η `formatFixedWidth(values, widths)` συμπληρώνει κενά με βάση το πλήθος κωδικών σημείων Unicode, ανεξάρτητα από το μήκος σε bytes.
+
+## Αναζήτηση σε μητρώα
+
+Χρησιμοποιήστε το `greek-dev-kit/registries` σε Node.js. Η `lookupGEMI(number, apiKey, options?)` αναζητά επιχείρηση με τον δωδεκαψήφιο αριθμό ΓΕΜΗ. Επιστρέφει τον αριθμό ως string στο `arGemi` και την ελληνική επωνυμία στο `coNameEl`. Η `verifyGreekVAT(afm, options?)` ελέγχει ελληνικό ΑΦΜ μέσω VIES και επιστρέφει `valid` και `requestDate`. Κάθε κλήση διαβιβάζει τον αριθμό στο αντίστοιχο μητρώο. Κρατήστε το κλειδί στον server.
+
+Οι επιλογές `fetch` και `signal` δέχονται δική σας υλοποίηση fetch και AbortSignal. Το timeout είναι 30 δευτερόλεπτα. Σφάλματα HTTP, μη αναμενόμενες αποκρίσεις και απαντήσεις άνω των 4 MiB οδηγούν σε απόρριψη του Promise. Αποτυχία του αιτήματος δεν σημαίνει ότι ο αριθμός είναι άκυρος.
+
 ## myDATA
 
-Το SDK προορίζεται αποκλειστικά για έμπιστο server Node.js και χρησιμοποιεί από προεπιλογή το δοκιμαστικό περιβάλλον της ΑΑΔΕ. Δεν επαναλαμβάνει αυτόματα αποτυχημένα αιτήματα. Δέχεται XML που έχει δημιουργήσει η εφαρμογή σύμφωνα με το αντίστοιχο XSD ή δέντρα XmlElement με καθορισμένη σειρά στοιχείων. Δεν παρέχει ακόμη πλήρη TypeScript μοντέλα παραστατικών βάσει XSD ούτε πλήρη έλεγχο του σχήματος XML.
+Χρησιμοποιήστε το SDK μόνο σε έμπιστο server Node.js. Ο client συνδέεται από προεπιλογή στο δοκιμαστικό περιβάλλον και δεν επαναλαμβάνει αυτόματα τα αιτήματα.
 
 ```ts
 import { MyDataClient } from 'greek-dev-kit/mydata';
 
+const { MYDATA_USER_ID, MYDATA_SUBSCRIPTION_KEY } = process.env;
+if (!MYDATA_USER_ID || !MYDATA_SUBSCRIPTION_KEY) throw new Error('Missing myDATA credentials');
+
 const client = new MyDataClient({
-  userId: process.env.MYDATA_USER_ID!,
-  subscriptionKey: process.env.MYDATA_SUBSCRIPTION_KEY!,
+  userId: MYDATA_USER_ID,
+  subscriptionKey: MYDATA_SUBSCRIPTION_KEY,
   environment: 'test',
   timeoutMs: 30000
 });
@@ -139,6 +215,11 @@ const client = new MyDataClient({
 | Μέθοδος | Περιγραφή |
 | --- | --- |
 | sendInvoices(document) | POST InvoicesDoc. Επιστρέφει επιμέρους καταστάσεις και allSuccessful. |
+| paymentMethodsDocument(entries) | Δημιουργεί το PaymentMethodsDoc τοπικά από πίνακα MyDataPayment. |
+| sendPaymentsMethod(entries) | Στέλνει τους τρόπους πληρωμής και επιστρέφει την κατάσταση κάθε εγγραφής. |
+| requestMyIncome(query), requestMyExpenses(query) | Επιστρέφουν το περιεχόμενο του RequestedBookInfo. Προαιρετικά φίλτρα counterVatNumber και invType. |
+| requestVatInfo(query), requestE3Info(query) | Επιστρέφουν το περιεχόμενο του RequestedVatInfo ή RequestedE3Info. Με groupedPerDay ενεργό δεν επιτρέπονται κλειδιά σελιδοποίησης. |
+| getDeliveryNoteStatus(query) | Δέχεται mark και προαιρετικό issuerVatNumber ή μόνο qrUrl με HTTPS. Επιστρέφει invoiceMark, status, dispatchTimestamp και lifecycleHistory. |
 | requestDocs(query) | GET παραληφθέντων εγγράφων μετά από MARK. Επιστρέφει λίστες και προαιρετικά στοιχεία για την επόμενη σελίδα αποτελεσμάτων. |
 | requestTransmittedDocs(query) | GET διαβιβασθέντων εγγράφων μετά από MARK. |
 | iterateDocs(query) | Επιστρέφει τις σελίδες των παραστατικών που έχετε λάβει, μία κάθε φορά. |
@@ -146,13 +227,40 @@ const client = new MyDataClient({
 | cancelInvoice(mark, entityVatNumber?) | POST ακύρωσης, με MARK ως query parameter. |
 | sendIncomeClassification(document) | POST IncomeClassificationsDoc. |
 | sendExpensesClassification(document) | POST ExpensesClassificationsDoc. |
+| invoicesDocument(invoices) | Δέχεται πίνακα MyDataInvoice με τουλάχιστον ένα παραστατικό και επιστρέφει δέντρο XmlElement με ρίζα InvoicesDoc. |
+| serializeMyDataDocument(input) | Ελέγχει XML ή δέντρο XmlElement και επιστρέφει XML χωρίς να το στείλει στην ΑΑΔΕ. |
 | serializeXml(element) | Μετατρέπει ένα δέντρο XmlElement σε XML με τη σωστή σειρά στοιχείων και κάνει escaping στους ειδικούς χαρακτήρες. |
 | parseXml(xml) | Μετατρέπει XML σε αντικείμενο με τιμές string και αφαιρεί τα προθέματα XML namespace. |
-| incomeClassificationDocument(children) | Δημιουργεί ρίζα χαρακτηρισμών εσόδων με το αντίστοιχο XML namespace. |
-| expenseClassificationDocument(children) | Δημιουργεί ρίζα χαρακτηρισμών εξόδων με το αντίστοιχο XML namespace. |
+| incomeClassificationDocument(entries) | Δέχεται πίνακα MyDataIncomeClassification ή πίνακα XmlElement και δημιουργεί το IncomeClassificationsDoc. |
+| expenseClassificationDocument(entries) | Δέχεται πίνακα MyDataExpenseClassification ή πίνακα XmlElement και δημιουργεί το ExpensesClassificationsDoc. |
+
+Για να ετοιμάσετε το XML τοπικά, χρησιμοποιήστε τα ονόματα πεδίων του XSD. Οι απλές τιμές είναι string, ακόμη και για ποσά, ημερομηνίες και MARK. Τα επαναλαμβανόμενα στοιχεία δίνονται ως πίνακες. Κάθε παραστατικό χρειάζεται `invoiceHeader`, τουλάχιστον μία γραμμή `invoiceDetails` και `invoiceSummary`.
+
+```ts
+import { invoicesDocument, serializeMyDataDocument } from 'greek-dev-kit/mydata';
+import type { MyDataInvoice } from 'greek-dev-kit/mydata';
+
+function invoiceXml(invoice: MyDataInvoice): string {
+  return serializeMyDataDocument(invoicesDocument([invoice]));
+}
+```
+
+Το `invoiceMark` είναι υποχρεωτικό σε κάθε εγγραφή χαρακτηρισμού. Δώστε είτε `transactionMode` (`'1'` ή `'2'`) είτε τις γραμμές στο `invoicesIncomeClassificationDetails` για έσοδα ή στο `invoicesExpensesClassificationDetails` για έξοδα.
+
+Πριν από την αποστολή παραστατικών και χαρακτηρισμών, ο client ελέγχει τα XML namespaces, τη σειρά και το πλήθος των στοιχείων, τα υποχρεωτικά πεδία και επιμέρους τιμές. Μη αποδεκτό XML προκαλεί `MyDataError` τύπου `xml`. Δώστε μη κενά πεδία κειμένου, ημερομηνίες `YYYY-MM-DD`, ώρες `HH:mm:ss` χωρίς ζώνη ώρας και μη αρνητικά ποσά με έως δύο δεκαδικά ψηφία. Παραλείψτε το πεδίο μόνο για ανάγνωση `deliveryLifecycle`. Οι έλεγχοι δεν καλύπτουν όλους τους κωδικούς χωρών, νομισμάτων και χαρακτηρισμών, τη συμφωνία των συνόλων ή τους κανόνες ανά τύπο παραστατικού. Η `serializeXml` παραμένει γενική συνάρτηση χωρίς έλεγχο του σχήματος.
 
 Η [ΑΑΔΕ, ERP API 2.0.2, §§ 4.2.6 και 4.2.7](https://www.aade.gr/sites/default/files/2026-09/myDATA%20API%20Documentation%20v2.0.2_official_erp_1.pdf) περιγράφει τη σελιδοποίηση των δύο μεθόδων. Με `for await...of` κάθε επανάληψη ζητά μία σελίδα `MyDataDocuments` με τα αρχικά φίλτρα. Με `break` σταματάτε τη λήψη. Για να συνεχίσετε αργότερα, περάστε και τα δύο κλειδιά του `continuationToken` μαζί με τα ίδια φίλτρα. Αν δώσετε μόνο ένα κλειδί ή κενή τιμή, προκύπτει `RangeError`. Αν η ΑΑΔΕ επιστρέψει ελλιπή ή επαναλαμβανόμενα κλειδιά, η λήψη σταματά με `MyDataError` τύπου `xml`.
 
-Τα MARK δίνονται ως string ώστε να μην προκύπτει απώλεια ακρίβειας σε μεγάλους ακεραίους. Η παράμετρος mark είναι υποχρεωτική (χρησιμοποιήστε '0' για την πρώτη ανάκτηση). Υποστηρίζονται επίσης dateFrom, dateTo, entityVatNumber, receiverVatNumber, invType, maxMark και τα δύο κλειδιά για τη σελιδοποίηση. Για τη μορφή των ημερομηνιών και τη χρήση κάθε φίλτρου, συμβουλευτείτε τις ισχύουσες προδιαγραφές της ΑΑΔΕ.
+Τα MARK δίνονται ως string ώστε να μην προκύπτει απώλεια ακρίβειας σε μεγάλους ακεραίους. Η παράμετρος mark είναι υποχρεωτική (χρησιμοποιήστε '0' για την πρώτη ανάκτηση). Υποστηρίζονται επίσης dateFrom, dateTo, entityVatNumber, receiverVatNumber, invType, maxMark και τα δύο κλειδιά για τη σελιδοποίηση. Ο client δέχεται `dateFrom` και `dateTo` σε μορφή `DD/MM/YYYY`. Με μία μόνο ημερομηνία η αναζήτηση αφορά τη συγκεκριμένη ημέρα. Άκυρη ημερομηνία ή αντίστροφη σειρά προκαλεί `RangeError` πριν από το αίτημα.
+
+Το `allSuccessful` είναι `true` μόνο αν κάθε εγγραφή έχει `statusCode` ίσο με `Success` και δεν περιέχει σφάλματα. Το `paymentMethodMark` επιστρέφεται ως string όταν υπάρχει. Ελλιπή στοιχεία σφάλματος ή άκυρο MARK στην απόκριση υποβολής προκαλούν `MyDataError` τύπου `xml`.
 
 Ελέγχετε το αποτέλεσμα κάθε παραστατικού, καθώς μια υποβολή μπορεί να έχει πετύχει μόνο εν μέρει. Το MyDataError καλύπτει σφάλματα δικτύου, HTTP, rate limiting, timeout, XML και υπέρβασης του μέγιστου μεγέθους απόκρισης. Η τιμή Retry-After είναι διαθέσιμη χωρίς αυτόματη επανάληψη του αιτήματος. Αν δεν είναι σαφές αν μια υποβολή ολοκληρώθηκε, ελέγξτε πρώτα τι έχει καταχωριστεί στην ΑΑΔΕ πριν τη στείλετε ξανά. Για τοπικές δοκιμές μπορείτε να περάσετε δική σας υλοποίηση fetch. Μην γράφετε στα logs κλειδιά πρόσβασης, δεδομένα παραστατικών, πλήρεις αποκρίσεις ή URL που περιέχουν παραμέτρους.
+
+### Πληρωμές και αναφορές
+
+Για κάθε πληρωμή δώστε `invoiceMark`, `paymentMethodDetails`, `totalGrossValue` και προαιρετικά `entityVatNumber`. Τουλάχιστον μία γραμμή πρέπει να έχει `type: '7'` (POS). Το άθροισμα των ποσών πρέπει να ισούται με τη συνολική αξία του παραστατικού. Το `totalGrossValue` χρησιμοποιείται μόνο για τον τοπικό έλεγχο και δεν αποστέλλεται.
+
+Οι τέσσερις αναφορές απαιτούν `dateFrom` και `dateTo` σε μορφή DD/MM/YYYY. Δέχονται προαιρετικά `entityVatNumber` και ζεύγος κλειδιών σελιδοποίησης. Κάθε κλήση επιστρέφει μία σελίδα ως XmlObject με τιμές string. Για το δελτίο αποστολής με MARK, αν δεν είστε ο εκδότης, δώστε και το ΑΦΜ του εκδότη.
+
+Η επιλογή `signal` στον MyDataClient αφορά όλες τις κλήσεις του. Η ακύρωση προκαλεί MyDataError τύπου `aborted`. Ελέγξτε την έκβαση τυχόν υποβολής πριν την επαναλάβετε.

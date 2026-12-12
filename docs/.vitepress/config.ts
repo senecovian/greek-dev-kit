@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress';
 
 export default defineConfig({
   title: 'Greek Dev Kit',
-  description: 'The missing standard library for Greek applications.',
+  description: 'TypeScript utilities for Greek identifiers, text, VAT, holidays, addresses and myDATA.',
   locales: {
     root: {
       label: 'English',
@@ -26,7 +26,7 @@ export default defineConfig({
     el: {
       label: 'Ελληνικά',
       lang: 'el',
-      description: 'Η βιβλιοθήκη που έλειπε από τις ελληνικές εφαρμογές.',
+      description: 'Βιβλιοθήκη TypeScript για ΑΦΜ, ΑΜΚΑ, IBAN, ελληνικό κείμενο, ΦΠΑ, αργίες, διευθύνσεις και myDATA.',
       themeConfig: {
         nav: [
           { text: 'API', link: '/el/api' },

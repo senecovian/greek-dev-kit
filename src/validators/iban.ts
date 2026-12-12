@@ -1,3 +1,5 @@
+import { mod97 } from './mod97';
+
 const formats: Readonly<Record<string, string>> = {
   AD: '8n12c', AE: '19n', AL: '8n16c', AT: '16n', AZ: '4a20c', BA: '16n',
   BE: '12n', BG: '4a6n8c', BH: '4a14c', BI: '23n', BR: '8c15n2c', BY: '4c4n16c',
@@ -26,27 +28,30 @@ function compact(value: string): string {
   return value.replace(/\s/g, '').replace(/[a-z]/g, c => c.toUpperCase());
 }
 
-export function validateIBAN(value: string): boolean {
-  const iban = compact(value);
+function validIBAN(iban: string): boolean {
   if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(iban)) return false;
   const country = iban.slice(0, 2);
   if (!patterns.get(country)?.test(iban.slice(4))) return false;
   const check = Number(iban.slice(2, 4));
   if (check < 2 || check > 98) return false;
-  let remainder = 0;
-  for (const char of iban.slice(4) + iban.slice(0, 4)) {
-    const code = char.charCodeAt(0);
-    remainder = code >= 65 ? (remainder * 100 + code - 55) % 97 : (remainder * 10 + code - 48) % 97;
-  }
-  return remainder === 1;
+  return mod97(iban.slice(4) + iban.slice(0, 4)) === 1;
+}
+
+export function validateIBAN(value: string): boolean {
+  return validIBAN(compact(value));
 }
 
 export function validateGreekIBAN(value: string): boolean {
-  return compact(value).startsWith('GR') && validateIBAN(value);
+  const iban = compact(value);
+  return iban.startsWith('GR') && validIBAN(iban);
+}
+
+export function normalizeIBAN(value: string): string {
+  const iban = compact(value);
+  if (!validIBAN(iban)) throw new RangeError('Invalid IBAN');
+  return iban;
 }
 
 export function formatIBAN(value: string): string {
-  const iban = compact(value);
-  if (!validateIBAN(iban)) throw new RangeError('Invalid IBAN');
-  return iban.match(/.{1,4}/g)!.join(' ');
+  return normalizeIBAN(value).replace(/.{4}(?=.)/g, '$& ');
 }

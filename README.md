@@ -36,7 +36,7 @@ normalizeGreek('Θεσσαλονίκη');
 getOrthodoxEaster(2026);
 ```
 
-Μπορείτε επίσης να εισάγετε μόνο τις ενότητες που χρειάζεστε: `greek-dev-kit/validators`, `/text`, `/finance`, `/calendar`, `/addresses` και `/mydata` (μόνο για Node.js).
+Μπορείτε επίσης να εισάγετε μόνο τις ενότητες που χρειάζεστε: `greek-dev-kit/validators`, `/text`, `/finance`, `/calendar`, `/addresses`, `/banking`, `/business`, `/privacy`, `/interchange`, `/registries` και `/mydata` (μόνο για Node.js).
 
 ## Τεκμηρίωση
 
