@@ -1,5 +1,4 @@
 import { letters, reverse } from './mappings';
-import { removeAccents } from './remove-accents';
 
 export type GreeklishMode = 'standard' | 'informal';
 
@@ -11,32 +10,37 @@ function preserveCase(source: string, target: string, next = ''): string {
 }
 
 export function toGreeklish(value: string, mode: GreeklishMode = 'standard'): string {
-  const chars = [...value.normalize('NFC')];
+  const chars = value.match(/\p{Script=Greek}\p{M}*|./gsu) ?? [];
+  const bases = chars.map(char => char.normalize('NFD')[0].toLowerCase());
   let result = '';
   for (let i = 0; i < chars.length; i++) {
     const current = chars[i];
     const next = chars[i + 1] ?? '';
-    const a = removeAccents(current).toLowerCase();
-    const b = removeAccents(next).toLowerCase();
-    const pair = a + b;
+    const a = bases[i];
+    if (!letters[a]) {
+      result += current;
+      continue;
+    }
+    const pair = a + (bases[i + 1] ?? '');
+    const following = bases[i + 2] ?? '';
     let mapped: string | undefined;
-    if (mode === 'standard' && !/[\u0308]/u.test(next.normalize('NFD'))) {
+    if (mode === 'standard' && !next.normalize('NFD').includes('\u0308') &&
+        !current.normalize('NFD').includes('\u0301')) {
       if (pair === 'ου') mapped = 'ou';
       else if (pair === 'αυ' || pair === 'ευ' || pair === 'ηυ') {
-        const following = removeAccents(chars[i + 2] ?? '').toLowerCase();
-        mapped = (a === 'η' ? 'i' : letters[a]) + (/[αεηιουωβγδζλμνρ]/u.test(following) ? 'v' : 'f');
+        mapped = letters[a] + (/[αεηιουωβγδζλμνρ]/u.test(following) ? 'v' : 'f');
       } else if (pair === 'γγ') mapped = 'ng';
       else if (pair === 'γκ') mapped = 'gk';
       else if (pair === 'γξ') mapped = 'nx';
       else if (pair === 'γχ') mapped = 'nch';
-      else if (pair === 'μπ') mapped = i === 0 || !/\p{L}/u.test(chars[i - 1]) ? 'b' : 'mp';
+      else if (pair === 'μπ') mapped = letters[bases[i - 1]] && letters[following] ? 'mp' : 'b';
     }
     if (mapped !== undefined) {
-      result += preserveCase(current + next, mapped);
+      result += preserveCase(current + next, mapped, chars[i + 2]);
       i++;
     } else {
       const replacement = mode === 'informal' && a === 'χ' ? 'x' : letters[a];
-      result += replacement === undefined ? current : preserveCase(current, replacement, next);
+      result += preserveCase(current, replacement, next);
     }
   }
   return result;

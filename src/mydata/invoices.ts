@@ -1,24 +1,35 @@
 import { MyDataError } from './errors';
+import { validMark } from './schema';
 import { object, objects, textValue } from './serializer';
-import type { MyDataDocuments, MyDataSubmissionResult, XmlObject } from './types';
+import type { MyDataDocuments, MyDataSubmissionResult, XmlObject, XmlValue } from './types';
+
+function responseMark(value: XmlValue | undefined): string | undefined {
+  if (value === undefined) return undefined;
+  if (typeof value !== 'string' || !validMark(value)) throw new MyDataError('xml', 'Invalid response MARK');
+  return value;
+}
 
 export function parseSubmission(document: XmlObject): MyDataSubmissionResult {
   if (!Object.hasOwn(document, 'ResponseDoc')) throw new MyDataError('xml', 'Expected ResponseDoc');
   const responses = objects(object(document.ResponseDoc).response).map(item => {
     const statusCode = textValue(item.statusCode);
     if (!statusCode) throw new MyDataError('xml', 'Missing submission status');
+    const errors = objects(object(item.errors).error).map(error => {
+      const code = textValue(error.code);
+      const message = textValue(error.message);
+      if (!code || !message) throw new MyDataError('xml', 'Incomplete submission error');
+      return { code, message };
+    });
+    if (item.errors !== undefined && !errors.length) throw new MyDataError('xml', 'Empty submission errors');
     return {
       index: textValue(item.index), statusCode, invoiceUid: textValue(item.invoiceUid),
-      invoiceMark: textValue(item.invoiceMark), classificationMark: textValue(item.classificationMark),
-      cancellationMark: textValue(item.cancellationMark), authenticationCode: textValue(item.authenticationCode),
-      qrUrl: textValue(item.qrUrl),
-      errors: objects(object(item.errors).error).map(error => ({
-        code: textValue(error.code) ?? '', message: textValue(error.message) ?? ''
-      }))
+      invoiceMark: responseMark(item.invoiceMark), classificationMark: responseMark(item.classificationMark),
+      cancellationMark: responseMark(item.cancellationMark), authenticationCode: textValue(item.authenticationCode),
+      paymentMethodMark: responseMark(item.paymentMethodMark), qrUrl: textValue(item.qrUrl), errors
     };
   });
   if (!responses.length) throw new MyDataError('xml', 'Empty submission response');
-  return { responses, allSuccessful: responses.every(response => response.statusCode === 'Success') };
+  return { responses, allSuccessful: responses.every(response => response.statusCode === 'Success' && !response.errors.length) };
 }
 
 export function parseDocuments(document: XmlObject): MyDataDocuments {

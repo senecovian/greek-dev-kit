@@ -38,6 +38,7 @@ export interface MyDataSubmission {
   invoiceMark?: string;
   classificationMark?: string;
   cancellationMark?: string;
+  paymentMethodMark?: string;
   authenticationCode?: string;
   qrUrl?: string;
   errors: MyDataBusinessError[];

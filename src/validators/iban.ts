@@ -26,8 +26,7 @@ function compact(value: string): string {
   return value.replace(/\s/g, '').replace(/[a-z]/g, c => c.toUpperCase());
 }
 
-export function validateIBAN(value: string): boolean {
-  const iban = compact(value);
+function validIBAN(iban: string): boolean {
   if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(iban)) return false;
   const country = iban.slice(0, 2);
   if (!patterns.get(country)?.test(iban.slice(4))) return false;
@@ -41,12 +40,21 @@ export function validateIBAN(value: string): boolean {
   return remainder === 1;
 }
 
+export function validateIBAN(value: string): boolean {
+  return validIBAN(compact(value));
+}
+
 export function validateGreekIBAN(value: string): boolean {
-  return compact(value).startsWith('GR') && validateIBAN(value);
+  const iban = compact(value);
+  return iban.startsWith('GR') && validIBAN(iban);
+}
+
+export function normalizeIBAN(value: string): string {
+  const iban = compact(value);
+  if (!validIBAN(iban)) throw new RangeError('Invalid IBAN');
+  return iban;
 }
 
 export function formatIBAN(value: string): string {
-  const iban = compact(value);
-  if (!validateIBAN(iban)) throw new RangeError('Invalid IBAN');
-  return iban.match(/.{1,4}/g)!.join(' ');
+  return normalizeIBAN(value).replace(/.{4}(?=.)/g, '$& ');
 }

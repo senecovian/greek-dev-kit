@@ -4,7 +4,7 @@ import type { XmlElement, XmlObject, XmlValue } from './types';
 
 const namePattern = /^(?:[A-Za-z_][\w.-]*:)?[A-Za-z_][\w.-]*$/u;
 
-function escapeXml(value: string): string {
+function checkCharacters(value: string): void {
   for (const character of value) {
     const code = character.codePointAt(0);
     if (code === undefined ||
@@ -15,6 +15,10 @@ function escapeXml(value: string): string {
       throw new TypeError('Invalid XML character');
     }
   }
+}
+
+function escapeXml(value: string): string {
+  checkCharacters(value);
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 }
 
@@ -32,26 +36,41 @@ export function serializeXml(element: XmlElement): string {
   return '<?xml version="1.0" encoding="UTF-8"?>' + render(element);
 }
 
-export function parseXml(xml: string): XmlObject {
-  if (/<!\s*(DOCTYPE|ENTITY)\b/i.test(xml) || XMLValidator.validate(xml) !== true) {
-    throw new MyDataError('xml', 'Invalid or unsupported XML document');
-  }
+export function readXml(xml: string, ordered: boolean): unknown {
   try {
+    checkCharacters(xml);
+    if (/<!\s*(DOCTYPE|ENTITY)\b/i.test(xml) || XMLValidator.validate(xml) !== true) {
+      throw new MyDataError('xml', 'Invalid or unsupported XML document');
+    }
     const parser = new XMLParser({
       ignoreAttributes: false,
-      removeNSPrefix: true,
+      preserveOrder: ordered,
+      removeNSPrefix: !ordered,
       parseTagValue: false,
       parseAttributeValue: false,
-      trimValues: true,
+      trimValues: !ordered,
       ignoreDeclaration: true,
-      processEntities: false
+      ignorePiTags: true,
+      processEntities: ordered
     });
-    const parsed: unknown = parser.parse(xml);
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error();
-    return parsed as XmlObject;
-  } catch {
+    return parser.parse(xml);
+  } catch (error) {
+    if (error instanceof MyDataError) throw error;
     throw new MyDataError('xml', 'Unable to parse XML document');
   }
+}
+
+function isXmlValue(value: unknown): value is XmlValue {
+  if (typeof value === 'string') return true;
+  return value !== null && typeof value === 'object' && Object.values(value).every(isXmlValue);
+}
+
+export function parseXml(xml: string): XmlObject {
+  const parsed = readXml(xml, false);
+  if (!isXmlValue(parsed) || typeof parsed === 'string' || Array.isArray(parsed) || Object.keys(parsed).length !== 1) {
+    throw new MyDataError('xml', 'Expected one XML document root');
+  }
+  return parsed;
 }
 
 export function object(value: XmlValue | undefined): XmlObject {
@@ -67,11 +86,4 @@ export function objects(value: XmlValue | undefined): XmlObject[] {
 
 export function textValue(value: XmlValue | undefined): string | undefined {
   return typeof value === 'string' ? value : undefined;
-}
-
-export function checkedDocument(input: string | XmlElement, expectedRoot: string): string {
-  const xml = typeof input === 'string' ? input : serializeXml(input);
-  const parsed = parseXml(xml);
-  if (!Object.hasOwn(parsed, expectedRoot) || Object.keys(parsed).length !== 1) throw new MyDataError('xml', 'Unexpected document root');
-  return xml;
 }

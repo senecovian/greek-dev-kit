@@ -12,9 +12,9 @@ export function getHolidays(year: number, options: HolidayOptions = {}): Holiday
   const transfer = options.labourDayTransfers?.[year] ?? (year === 2024 ? '2024-05-07' : undefined);
   if (transfer !== undefined && parseDate(transfer).getUTCFullYear() !== year) throw new RangeError('Labour Day transfer must be in the requested year');
   const holidays: Holiday[] = [
-    ...getFixedHolidays(year),
-    ...getMovableHolidays(year),
-    { date: transfer ?? mayDay, name: 'Labour Day', kind: transferRequired && !transfer ? 'pending' : 'mandatory' }
+    ...getFixedHolidays(year, options.language),
+    ...getMovableHolidays(year, options.language),
+    { date: transfer ?? mayDay, name: options.language === 'el' ? 'Πρωτομαγιά' : 'Labour Day', kind: transferRequired && !transfer ? 'pending' : 'mandatory' }
   ];
   for (const holiday of options.regionalHolidays ?? []) {
     if (parseDate(holiday.date).getUTCFullYear() === year) holidays.push({ ...holiday, kind: 'regional' });

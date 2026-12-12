@@ -1,14 +1,24 @@
 import { authHeaders } from './auth';
+import { parseDate } from '../calendar/dates';
+import { validMark } from './schema';
 import { endpointUrl } from './endpoints';
 import type { MyDataEndpoint } from './endpoints';
 import { MyDataError } from './errors';
 import { parseDocuments, parseSubmission } from './invoices';
-import { checkedDocument, parseXml } from './serializer';
+import { checkedDocument } from './documents';
+import { parseXml } from './serializer';
 import type { MyDataDocuments, MyDataEnvironment, MyDataOptions, MyDataQuery, MyDataSubmissionResult, XmlElement, XmlObject } from './types';
 
 function markValue(value: string, allowZero = false): string {
-  if (typeof value !== 'string' || !/^\d{1,19}$/.test(value) || BigInt(value) > 9223372036854775807n || (!allowZero && BigInt(value) === 0n)) throw new RangeError('Invalid MARK');
+  if (!validMark(value, allowZero)) throw new RangeError('Invalid MARK');
   return value;
+}
+
+function queryDate(value: string): Date {
+  if (typeof value !== 'string') throw new RangeError('Expected DD/MM/YYYY');
+  const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value);
+  if (!match || match[3] === '0000') throw new RangeError('Expected DD/MM/YYYY');
+  return parseDate(match[3] + '-' + match[2] + '-' + match[1]);
 }
 
 async function readLimited(response: Response, maxBytes: number): Promise<string> {
@@ -123,6 +133,9 @@ export class MyDataClient {
   }
 
   async #documents(endpoint: 'RequestDocs' | 'RequestTransmittedDocs', query: MyDataQuery): Promise<MyDataDocuments> {
+    const from = query.dateFrom === undefined ? undefined : queryDate(query.dateFrom);
+    const to = query.dateTo === undefined ? undefined : queryDate(query.dateTo);
+    if (from && to && from > to) throw new RangeError('dateFrom must not follow dateTo');
     const { nextPartitionKey, nextRowKey } = query;
     if (nextPartitionKey !== undefined || nextRowKey !== undefined) {
       if (typeof nextPartitionKey !== 'string' || !nextPartitionKey.trim() ||

@@ -50,6 +50,7 @@ export function countWorkingDays(start: string, end: string, options: WorkingDay
 
 export function addWorkingDays(start: string, count: number, options: WorkingDayOptions = {}): string {
   const date = parseDate(start);
+  assertYear(date.getUTCFullYear());
   if (!Number.isSafeInteger(count)) throw new RangeError('Working day count must be a safe integer');
   const working = rules(options);
   const direction = Math.sign(count);

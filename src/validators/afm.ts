@@ -5,3 +5,8 @@ export function validateAFM(value: string): boolean {
   for (let i = 0; i < 8; i++) sum += Number(digits[i]) * 2 ** (8 - i);
   return sum % 11 % 10 === Number(digits[8]);
 }
+
+export function normalizeAFM(value: string): string {
+  if (!validateAFM(value)) throw new RangeError('Invalid AFM');
+  return value.trim().slice(-9);
+}

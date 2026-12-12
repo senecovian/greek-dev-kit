@@ -1,6 +1,7 @@
 import type { Decimal, VATBreakdown, VATLine, VATTotals } from './types';
 
 function fraction(value: Decimal): [bigint, bigint] {
+  if (typeof value !== 'number' && typeof value !== 'string') throw new RangeError('Expected a decimal string or number');
   if (typeof value === 'number' && !Number.isFinite(value)) throw new RangeError('Expected a finite decimal');
   const match = /^([+-]?)(\d+)(?:\.(\d+))?$/.exec(String(value));
   if (!match) throw new RangeError('Expected a plain decimal without exponent notation');
@@ -56,6 +57,24 @@ export function calculateVATTotals(lines: Iterable<VATLine>): VATTotals {
     vat += amounts.vat;
   }
   return totals(net, vat);
+}
+
+export function calculateVATByRate(lines: Iterable<VATLine>): VATBreakdown[] {
+  const groups = new Map<string, { net: bigint; vat: bigint }>();
+  for (const { net, rate } of lines) {
+    const amounts = lineAmounts(net, rate);
+    const [whole, fraction = ''] = String(rate).split('.');
+    const decimals = fraction.replace(/0+$/, '');
+    const key = String(BigInt(whole)) + (decimals ? '.' + decimals : '');
+    const group = groups.get(key);
+    if (group) {
+      group.net += amounts.net;
+      group.vat += amounts.vat;
+    } else {
+      groups.set(key, amounts);
+    }
+  }
+  return Array.from(groups, ([rate, group]) => ({ rate, ...totals(group.net, group.vat) }));
 }
 
 export function addVAT(net: Decimal, rate: Decimal = 24): string {

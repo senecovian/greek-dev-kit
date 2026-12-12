@@ -5,6 +5,7 @@
     "moduleResolution": "Bundler",
     "lib": [
       "ES2022",
+      "ES2023.Intl",
       "DOM",
       "DOM.Iterable"
     ],
@@ -16,6 +17,7 @@
     "forceConsistentCasingInFileNames": true
   },
   "include": [
-    "src/**/*.ts"
+    "src/**/*.ts",
+    "examples/**/*.ts"
   ]
 }
