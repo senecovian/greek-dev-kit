@@ -27,7 +27,9 @@ export function parseDocuments(document: XmlObject): MyDataDocuments {
   const token = object(root.continuationToken);
   const nextPartitionKey = textValue(token.nextPartitionKey);
   const nextRowKey = textValue(token.nextRowKey);
-  if ((nextPartitionKey === undefined) !== (nextRowKey === undefined)) throw new MyDataError('xml', 'Incomplete continuation token');
+  if (root.continuationToken !== undefined && (!nextPartitionKey || !nextRowKey)) {
+    throw new MyDataError('xml', 'Incomplete continuation token');
+  }
   return {
     continuationToken: nextPartitionKey !== undefined && nextRowKey !== undefined ? { nextPartitionKey, nextRowKey } : undefined,
     invoices: objects(object(root.invoicesDoc).invoice),

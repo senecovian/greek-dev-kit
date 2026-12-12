@@ -7,27 +7,32 @@ function keys(value: string): string[] {
   return [...new Set([normalized, toGreeklish(normalized), toGreeklish(normalized, 'informal')])];
 }
 
-function append(index: Map<string, AddressRecord[]>, key: string, record: AddressRecord): void {
+interface Entry {
+  record: AddressRecord;
+  terms: string[];
+}
+
+function append<T>(index: Map<string, T[]>, key: string, record: T): void {
   const group = index.get(key);
-  if (group) {
-    if (!group.includes(record)) group.push(record);
-  } else index.set(key, [record]);
+  if (group) group.push(record);
+  else index.set(key, [record]);
 }
 
 export class InMemoryAddressProvider implements AddressProvider {
-  readonly #postal = new Map<string, AddressRecord[]>();
+  readonly #postal = new Map<string, Entry[]>();
   readonly #cities = new Map<string, AddressRecord[]>();
-  readonly #entries: { record: AddressRecord; terms: string[] }[] = [];
+  readonly #entries: Entry[] = [];
 
   constructor(records: Iterable<AddressRecord>) {
     for (const input of records) {
       if (!input.city.trim()) throw new RangeError('City is required');
       const record = Object.freeze({ ...input, postalCode: normalizePostalCode(input.postalCode), city: input.city.trim(), aliases: input.aliases ? Object.freeze([...input.aliases]) : undefined });
-      append(this.#postal, record.postalCode, record);
       for (const key of keys(record.city)) append(this.#cities, key, record);
       const parts = [record.city, record.street ?? '', record.region ?? '', record.postalCode, ...(record.aliases ?? [])];
       const terms = [...new Set(parts.flatMap(keys).filter(Boolean))];
-      this.#entries.push({ record, terms });
+      const entry = { record, terms };
+      append(this.#postal, record.postalCode, entry);
+      this.#entries.push(entry);
     }
   }
 
@@ -36,9 +41,14 @@ export class InMemoryAddressProvider implements AddressProvider {
     if (!Number.isSafeInteger(limit) || limit < 0) throw new RangeError('Invalid result limit');
     const normalized = normalizeAddress(query);
     if (!normalized || limit === 0) return [];
-    const tokens = normalized.split(' ').map(keys);
+    const compact = normalized.replace(/(^| )(\d{3}) (\d{2})(?= |$)/g, '$1$2$3');
+    const words = compact.split(' ');
+    const code = words.find(word => /^\d{5}$/.test(word));
+    const entries = code ? this.#postal.get(code) ?? [] : this.#entries;
+    const tokens = words.filter(word => word !== code).map(keys);
+    if (!tokens.length) return entries.slice(0, limit).map(entry => entry.record);
     const matches: { record: AddressRecord; score: number }[] = [];
-    for (const { record, terms } of this.#entries) {
+    for (const { record, terms } of entries) {
       let score = 0;
       for (const variants of tokens) {
         const best = Math.max(0, ...variants.flatMap(token => terms.map(term => term === token ? 3 : term.startsWith(token) ? 2 : term.includes(token) ? 1 : 0)));
@@ -51,7 +61,7 @@ export class InMemoryAddressProvider implements AddressProvider {
   }
 
   byPostalCode(postalCode: string): readonly AddressRecord[] {
-    return [...(this.#postal.get(normalizePostalCode(postalCode)) ?? [])];
+    return this.#postal.get(normalizePostalCode(postalCode))?.map(entry => entry.record) ?? [];
   }
 
   byCity(city: string): readonly AddressRecord[] {
