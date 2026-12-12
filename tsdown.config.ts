@@ -12,6 +12,7 @@ export default defineConfig({
     business: 'src/business/index.ts',
     privacy: 'src/privacy/index.ts',
     interchange: 'src/interchange/index.ts',
+    registries: 'src/registries/index.ts',
     mydata: 'src/mydata/index.ts'
   },
   format: ['esm', 'cjs'],

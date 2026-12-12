@@ -186,6 +186,12 @@ Use `fuzzy: true` in the in-memory provider to allow one insertion, deletion or 
 
 `parseGreekCSV` and `formatGreekCSV` use semicolons by default and accept a delimiter as the second argument. Export prefixes potential formulas with an apostrophe, including negative numbers. Pass false as the third argument only for trusted data. `normalizeColumnName` produces lowercase keys, `sanitizeFilename` replaces reserved characters and `formatFixedWidth(values, widths)` pads by Unicode code point, not byte length.
 
+## Registry lookups
+
+Import from `greek-dev-kit/registries` on Node.js. `lookupGEMI(number, apiKey, options?)` requests a company by its twelve-digit number and returns `arGemi` as a string and `coNameEl` as the Greek name. `verifyGreekVAT(afm, options?)` checks a Greek VAT number through VIES and returns `valid` and `requestDate`. Calling either transmits the identifier to the respective registry. Keep the key on the server.
+
+Both accept an optional fetch implementation and AbortSignal via `fetch` and `signal`. Requests time out after 30 seconds. HTTP errors, malformed replies and responses larger than 4 MiB reject the promise. A failed request does not establish that a number is invalid.
+
 ## myDATA
 
 Use the SDK only on a trusted Node.js server. The client defaults to the AADE test environment and never retries a request automatically.
@@ -209,6 +215,11 @@ No API call is made by this example.
 | Method | Contract |
 | --- | --- |
 | sendInvoices(document) | POST InvoicesDoc; returns individual statuses and allSuccessful. |
+| paymentMethodsDocument(entries) | Builds PaymentMethodsDoc offline from an array of MyDataPayment records. |
+| sendPaymentsMethod(entries) | Submits payment methods and returns individual statuses. |
+| requestMyIncome(query), requestMyExpenses(query) | Return the contents of RequestedBookInfo. Optional filters include counterVatNumber and invType. |
+| requestVatInfo(query), requestE3Info(query) | Return the contents of RequestedVatInfo or RequestedE3Info. When groupedPerDay is true, omit pagination keys. |
+| getDeliveryNoteStatus(query) | Accepts mark with optional issuerVatNumber or an HTTPS qrUrl by itself. Returns invoiceMark, status, dispatchTimestamp and lifecycleHistory. |
 | requestDocs(query) | GET received documents after MARK; returns lists and optional continuation token. |
 | requestTransmittedDocs(query) | GET transmitted documents after MARK. |
 | iterateDocs(query) | Yields received document pages as an async iterator. |
@@ -245,3 +256,11 @@ MARKs are strings to avoid loss of integer precision. The query requires mark (u
 `allSuccessful` is true only when every status is `Success` and there are no business errors. `paymentMethodMark` is a string when present. Incomplete error records or invalid MARKs in a submission response raise `MyDataError` of kind `xml`.
 
 Check every submission status, including partial failure. MyDataError reports transport, HTTP, rate-limit, timeout, XML and response-size errors; Retry-After is exposed without retrying. On ambiguous submission failures reconcile with AADE before resubmitting. Inject a fetch implementation for local mocks. Never log credentials, invoice payloads, response bodies or full query URLs.
+
+### Payments and reports
+
+Supply `invoiceMark`, `paymentMethodDetails`, `totalGrossValue` and optionally `entityVatNumber` for each payment. At least one line must have `type: '7'` (POS). The amounts must sum to the original invoice gross. The builder checks `totalGrossValue` locally and omits it from the XML.
+
+All four report methods require `dateFrom` and `dateTo` in DD/MM/YYYY format and accept optional `entityVatNumber` and paired continuation keys. Each call returns one page as an XmlObject with string values. For delivery status by MARK, include the issuer’s VAT number when acting as a non-issuer.
+
+The client’s `signal` option applies to all its calls. Cancellation raises MyDataError of kind `aborted`. Reconcile any interrupted submission before resending.

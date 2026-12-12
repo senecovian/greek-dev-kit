@@ -4,6 +4,9 @@
 
 ## Unreleased: 0.1.0
 
+- Phone numbers, RF references, Greek IBAN components, numbers in words and installment allocation.
+- Due dates, settlement search, identifier masking and CSV files with Greek encodings.
+- GEMI and VIES lookups, myDATA payment methods, reports and delivery note status.
 - Initial TypeScript project and modular core utilities.
 - AFM and IBAN validation and normalization, AMKA and postal code checks.
 - Greek text normalization and transliteration.

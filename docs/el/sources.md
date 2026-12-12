@@ -36,7 +36,11 @@
 
 Για τα ψηφία ελέγχου χρησιμοποιήθηκαν το [εγχειρίδιο IBAN της Κεντρικής Τράπεζας της Κύπρου](https://www.centralbank.cy/images/media/pdf_el/manual_gr3.pdf#page=13) και οι [οδηγίες της Finance Finland για το RF, Οκτώβριος 2023](https://www.finanssiala.fi/wp-content/uploads/2024/04/structure-of-the-rf-creditor-reference-iso-11649.pdf). Η δημιουργία κειμένου για QR βασίζεται στην ενότητα 2.2 του [EPC069-12 έκδοση 3.1](https://www.europeanpaymentscouncil.eu/sites/default/files/kb/file/2024-03/EPC069-12%20v3.1%20Quick%20Response%20Code%20-%20Guidelines%20to%20Enable%20the%20Data%20Capture%20for%20the%20Initiation%20of%20an%20SCT.pdf#page=5).
 
+Για τις αναζητήσεις χρησιμοποιούνται οι προδιαγραφές [ΓΕΜΗ Open Data v1, getCompanyByArGemi](https://opendata-api.businessportal.gr/opendata/docs/) και [VIES checkVat](https://ec.europa.eu/taxation_customs/vies/checkVatService.wsdl).
+
 ## myDATA
+
+Για τους τρόπους πληρωμής και τις αναφορές δείτε τις ενότητες 4.2.4 και 4.2.8 έως 4.2.11 του οδηγού ERP. Για την κατάσταση διακίνησης δείτε τις [προδιαγραφές ψηφιακού δελτίου αποστολής 2.0.2, ενότητες 3.2.4 και 5.2](https://www.aade.gr/sites/default/files/2026-09/myDATA%20API%20Documentation_DeliveryNote_v2.0.2_official_0.pdf).
 
 Οι [τεχνικές προδιαγραφές της ΑΑΔΕ](https://www.aade.gr/en/mydata/technical-specifications-versions-mydata) και οι [προδιαγραφές ERP API έκδοσης 2.0.2, Σεπτέμβριος 2026](https://www.aade.gr/sites/default/files/2026-09/myDATA%20API%20Documentation%20v2.0.2_official_erp_1.pdf) περιγράφουν τις κλήσεις ERP. Το [πακέτο XSD 2.0.2](https://www.aade.gr/sites/default/files/2026-09/v2.0.2XSDs_0.zip) ορίζει τη δομή των παραστατικών, των χαρακτηρισμών και των αποκρίσεων. Οι τοπικοί έλεγχοι καλύπτουν μέρος των περιορισμών του σχήματος. Δείτε τον [οδηγό API](/el/api#mydata).
 

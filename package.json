@@ -152,6 +152,18 @@
         "default": "./dist/interchange.cjs"
       }
     },
+    "./registries": {
+      "node": {
+        "import": {
+          "types": "./dist/registries.d.mts",
+          "default": "./dist/registries.mjs"
+        },
+        "require": {
+          "types": "./dist/registries.d.cts",
+          "default": "./dist/registries.cjs"
+        }
+      }
+    },
     "./mydata": {
       "node": {
         "import": {

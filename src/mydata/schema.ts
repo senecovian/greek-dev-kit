@@ -202,7 +202,18 @@ const expenseEntry = {
   classificationPostMode: optional(integer(1, 0))
 };
 
+const paymentEntry = {
+  invoiceMark: required(mark), entityVatNumber: optional(text()),
+  paymentMethodDetails: { ...multiple(payment), childNamespace: invoiceNamespace }
+};
+
+export type MyDataPayment = Model<typeof paymentEntry> & { totalGrossValue: string };
+
 export const documents = {
+  PaymentMethodsDoc: {
+    namespace: 'https://www.aade.gr/myDATA/paymentMethod/v1.0',
+    fields: { paymentMethods: multiple(paymentEntry) }
+  },
   InvoicesDoc: { namespace: invoiceNamespace, fields: { invoice: multiple(invoice) } },
   IncomeClassificationsDoc: { namespace: incomeNamespace, fields: { incomeInvoiceClassification: multiple(incomeEntry) } },
   ExpensesClassificationsDoc: { namespace: expenseNamespace, fields: { expensesInvoiceClassification: multiple(expenseEntry) } }

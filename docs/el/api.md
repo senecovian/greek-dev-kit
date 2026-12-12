@@ -186,6 +186,12 @@ function lookup(records: readonly AddressRecord[]) {
 
 Οι `parseGreekCSV` και `formatGreekCSV` χρησιμοποιούν από προεπιλογή το ελληνικό ερωτηματικό ως διαχωριστικό και δέχονται άλλο χαρακτήρα ως δεύτερο όρισμα. Η εξαγωγή προσθέτει απόστροφο πριν από πιθανούς τύπους, ακόμη και σε αρνητικούς αριθμούς. Δώστε false ως τρίτο όρισμα μόνο για έμπιστα δεδομένα. Η `normalizeColumnName` παράγει κλειδιά με πεζά γράμματα, η `sanitizeFilename` αντικαθιστά δεσμευμένους χαρακτήρες και η `formatFixedWidth(values, widths)` συμπληρώνει κενά με βάση το πλήθος κωδικών σημείων Unicode, ανεξάρτητα από το μήκος σε bytes.
 
+## Αναζήτηση σε μητρώα
+
+Χρησιμοποιήστε το `greek-dev-kit/registries` σε Node.js. Η `lookupGEMI(number, apiKey, options?)` αναζητά επιχείρηση με τον δωδεκαψήφιο αριθμό ΓΕΜΗ. Επιστρέφει τον αριθμό ως string στο `arGemi` και την ελληνική επωνυμία στο `coNameEl`. Η `verifyGreekVAT(afm, options?)` ελέγχει ελληνικό ΑΦΜ μέσω VIES και επιστρέφει `valid` και `requestDate`. Κάθε κλήση διαβιβάζει τον αριθμό στο αντίστοιχο μητρώο. Κρατήστε το κλειδί στον server.
+
+Οι επιλογές `fetch` και `signal` δέχονται δική σας υλοποίηση fetch και AbortSignal. Το timeout είναι 30 δευτερόλεπτα. Σφάλματα HTTP, μη αναμενόμενες αποκρίσεις και απαντήσεις άνω των 4 MiB οδηγούν σε απόρριψη του Promise. Αποτυχία του αιτήματος δεν σημαίνει ότι ο αριθμός είναι άκυρος.
+
 ## myDATA
 
 Χρησιμοποιήστε το SDK μόνο σε έμπιστο server Node.js. Ο client συνδέεται από προεπιλογή στο δοκιμαστικό περιβάλλον και δεν επαναλαμβάνει αυτόματα τα αιτήματα.
@@ -209,6 +215,11 @@ const client = new MyDataClient({
 | Μέθοδος | Περιγραφή |
 | --- | --- |
 | sendInvoices(document) | POST InvoicesDoc. Επιστρέφει επιμέρους καταστάσεις και allSuccessful. |
+| paymentMethodsDocument(entries) | Δημιουργεί το PaymentMethodsDoc τοπικά από πίνακα MyDataPayment. |
+| sendPaymentsMethod(entries) | Στέλνει τους τρόπους πληρωμής και επιστρέφει την κατάσταση κάθε εγγραφής. |
+| requestMyIncome(query), requestMyExpenses(query) | Επιστρέφουν το περιεχόμενο του RequestedBookInfo. Προαιρετικά φίλτρα counterVatNumber και invType. |
+| requestVatInfo(query), requestE3Info(query) | Επιστρέφουν το περιεχόμενο του RequestedVatInfo ή RequestedE3Info. Με groupedPerDay ενεργό δεν επιτρέπονται κλειδιά σελιδοποίησης. |
+| getDeliveryNoteStatus(query) | Δέχεται mark και προαιρετικό issuerVatNumber ή μόνο qrUrl με HTTPS. Επιστρέφει invoiceMark, status, dispatchTimestamp και lifecycleHistory. |
 | requestDocs(query) | GET παραληφθέντων εγγράφων μετά από MARK. Επιστρέφει λίστες και προαιρετικά στοιχεία για την επόμενη σελίδα αποτελεσμάτων. |
 | requestTransmittedDocs(query) | GET διαβιβασθέντων εγγράφων μετά από MARK. |
 | iterateDocs(query) | Επιστρέφει τις σελίδες των παραστατικών που έχετε λάβει, μία κάθε φορά. |
@@ -245,3 +256,11 @@ function invoiceXml(invoice: MyDataInvoice): string {
 Το `allSuccessful` είναι `true` μόνο αν κάθε εγγραφή έχει `statusCode` ίσο με `Success` και δεν περιέχει σφάλματα. Το `paymentMethodMark` επιστρέφεται ως string όταν υπάρχει. Ελλιπή στοιχεία σφάλματος ή άκυρο MARK στην απόκριση υποβολής προκαλούν `MyDataError` τύπου `xml`.
 
 Ελέγχετε το αποτέλεσμα κάθε παραστατικού, καθώς μια υποβολή μπορεί να έχει πετύχει μόνο εν μέρει. Το MyDataError καλύπτει σφάλματα δικτύου, HTTP, rate limiting, timeout, XML και υπέρβασης του μέγιστου μεγέθους απόκρισης. Η τιμή Retry-After είναι διαθέσιμη χωρίς αυτόματη επανάληψη του αιτήματος. Αν δεν είναι σαφές αν μια υποβολή ολοκληρώθηκε, ελέγξτε πρώτα τι έχει καταχωριστεί στην ΑΑΔΕ πριν τη στείλετε ξανά. Για τοπικές δοκιμές μπορείτε να περάσετε δική σας υλοποίηση fetch. Μην γράφετε στα logs κλειδιά πρόσβασης, δεδομένα παραστατικών, πλήρεις αποκρίσεις ή URL που περιέχουν παραμέτρους.
+
+### Πληρωμές και αναφορές
+
+Για κάθε πληρωμή δώστε `invoiceMark`, `paymentMethodDetails`, `totalGrossValue` και προαιρετικά `entityVatNumber`. Τουλάχιστον μία γραμμή πρέπει να έχει `type: '7'` (POS). Το άθροισμα των ποσών πρέπει να ισούται με τη συνολική αξία του παραστατικού. Το `totalGrossValue` χρησιμοποιείται μόνο για τον τοπικό έλεγχο και δεν αποστέλλεται.
+
+Οι τέσσερις αναφορές απαιτούν `dateFrom` και `dateTo` σε μορφή DD/MM/YYYY. Δέχονται προαιρετικά `entityVatNumber` και ζεύγος κλειδιών σελιδοποίησης. Κάθε κλήση επιστρέφει μία σελίδα ως XmlObject με τιμές string. Για το δελτίο αποστολής με MARK, αν δεν είστε ο εκδότης, δώστε και το ΑΦΜ του εκδότη.
+
+Η επιλογή `signal` στον MyDataClient αφορά όλες τις κλήσεις του. Η ακύρωση προκαλεί MyDataError τύπου `aborted`. Ελέγξτε την έκβαση τυχόν υποβολής πριν την επαναλάβετε.

@@ -14,6 +14,13 @@ function near(a: string, b: string): boolean {
   return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
 }
 
+function termScore(term: string, token: string, fuzzy = false): number {
+  if (term === token) return 3;
+  if (term.startsWith(token)) return 2;
+  if (term.includes(token)) return 1;
+  return fuzzy && term.split(' ').some(word => near(token, word)) ? 0.5 : 0;
+}
+
 interface Entry {
   record: AddressRecord;
   terms: string[];
@@ -59,7 +66,10 @@ export class InMemoryAddressProvider implements AddressProvider {
     for (const { record, terms } of entries) {
       let score = 0;
       for (const variants of tokens) {
-        const best = Math.max(0, ...variants.flatMap(token => terms.map(term => term === token ? 3 : term.startsWith(token) ? 2 : term.includes(token) ? 1 : options.fuzzy && term.split(' ').some(word => near(token, word)) ? 0.5 : 0)));
+        let best = 0;
+        for (const token of variants) {
+          for (const term of terms) best = Math.max(best, termScore(term, token, options.fuzzy));
+        }
         if (!best) { score = -1; break; }
         score += best;
       }

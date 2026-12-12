@@ -36,7 +36,11 @@ No redistributable address dataset was verified, so none is distributed. Users m
 
 Check digits follow the [Central Bank of Cyprus IBAN manual](https://www.centralbank.cy/images/media/pdf_el/manual_gr3.pdf#page=13) and [Finance Finland’s RF guide, October 2023](https://www.finanssiala.fi/wp-content/uploads/2024/04/structure-of-the-rf-creditor-reference-iso-11649.pdf). QR text follows the field order in [EPC069-12 version 3.1, section 2.2](https://www.europeanpaymentscouncil.eu/sites/default/files/kb/file/2024-03/EPC069-12%20v3.1%20Quick%20Response%20Code%20-%20Guidelines%20to%20Enable%20the%20Data%20Capture%20for%20the%20Initiation%20of%20an%20SCT.pdf#page=5).
 
+Registry lookups follow [ΓΕΜΗ Open Data v1, getCompanyByArGemi](https://opendata-api.businessportal.gr/opendata/docs/) and [VIES checkVat](https://ec.europa.eu/taxation_customs/vies/checkVatService.wsdl).
+
 ## myDATA
+
+See ERP sections 4.2.4 and 4.2.8 through 4.2.11 for payments and reports. Delivery status follows the [digital delivery note specification 2.0.2, sections 3.2.4 and 5.2](https://www.aade.gr/sites/default/files/2026-09/myDATA%20API%20Documentation_DeliveryNote_v2.0.2_official_0.pdf).
 
 [AADE technical specifications](https://www.aade.gr/en/mydata/technical-specifications-versions-mydata) and the [ERP API specification version 2.0.2, September 2026](https://www.aade.gr/sites/default/files/2026-09/myDATA%20API%20Documentation%20v2.0.2_official_erp_1.pdf) describe the ERP calls. The [2.0.2 XSD archive](https://www.aade.gr/sites/default/files/2026-09/v2.0.2XSDs_0.zip) defines invoices, classifications and responses. See the [API guide](/api#mydata) for the subset of constraints checked locally.
 

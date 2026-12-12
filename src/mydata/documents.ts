@@ -1,6 +1,7 @@
+import { cents } from '../finance/decimal';
 import { MyDataError } from './errors';
 import { documents, invoiceNamespace, incomeNamespace, expenseNamespace } from './schema';
-import type { Fields, MyDataInvoice } from './schema';
+import type { Fields, MyDataInvoice, MyDataPayment } from './schema';
 import { readXml, serializeXml } from './serializer';
 import type { XmlElement } from './types';
 
@@ -24,7 +25,7 @@ export function elements(value: unknown, fields: Fields, prefix = ''): XmlElemen
     const items: unknown = field.multiple ? input : [input];
     if (!Array.isArray(items) || !items.length) invalid(name);
     const childPrefix = field.childNamespace === incomeNamespace ? 'icls:' :
-      field.childNamespace === expenseNamespace ? 'ecls:' : prefix;
+      field.childNamespace === expenseNamespace ? 'ecls:' : field.childNamespace === invoiceNamespace ? 'inv:' : prefix;
     for (const item of items) {
       if (typeof field.content === 'function') {
         if (typeof item !== 'string' || !field.content(item)) invalid(name);
@@ -42,6 +43,21 @@ export function invoicesDocument(invoices: readonly MyDataInvoice[]): XmlElement
     name: 'InvoicesDoc',
     attributes: { xmlns: invoiceNamespace, 'xmlns:icls': incomeNamespace, 'xmlns:ecls': expenseNamespace },
     children: elements({ invoice: invoices }, documents.InvoicesDoc.fields)
+  };
+}
+
+export function paymentMethodsDocument(entries: readonly MyDataPayment[]): XmlElement {
+  const { fields, namespace } = documents.PaymentMethodsDoc;
+  const paymentMethods = entries.map(({ totalGrossValue, ...entry }) => {
+    if (typeof totalGrossValue !== 'string' || !/^\d+(?:\.\d{1,2})?$/.test(totalGrossValue)) invalid('totalGrossValue');
+    if (!Array.isArray(entry.paymentMethodDetails) || !entry.paymentMethodDetails.some(detail => detail.type === '7')) invalid('paymentMethodDetails');
+    const total = entry.paymentMethodDetails.reduce((sum, detail) => sum + cents(detail.amount), 0n);
+    if (total !== cents(totalGrossValue)) invalid('totalGrossValue');
+    return entry;
+  });
+  return {
+    name: 'PaymentMethodsDoc', attributes: { xmlns: namespace, 'xmlns:inv': invoiceNamespace },
+    children: elements({ paymentMethods }, fields)
   };
 }
 

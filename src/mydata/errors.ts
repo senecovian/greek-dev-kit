@@ -1,4 +1,4 @@
-export type MyDataErrorKind = 'http' | 'rate-limit' | 'timeout' | 'network' | 'xml' | 'response-too-large';
+export type MyDataErrorKind = 'aborted' | 'http' | 'rate-limit' | 'timeout' | 'network' | 'xml' | 'response-too-large';
 
 export class MyDataError extends Error {
   constructor(
